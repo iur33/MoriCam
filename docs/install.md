@@ -1,6 +1,6 @@
 # 下载与安装 · Install MoriCam
 
-[中文首页](../README.zh-CN.md) · [English overview](../README.md)
+[中文首页](../README.md) · [English overview](../README.en.md)
 
 ## Download
 

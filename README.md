@@ -1,70 +1,66 @@
 # MoriCam
 
-**Camera on, face off? Open MoriCam and put on a 3D animal mask.**\
-Join Tencent Meeting through **OBS Virtual Camera**. Blink or turn your head and your tabby follows along. Your clothes and surroundings stay in view. Step away and the tabby gently bobs its head in standby mode.
+**开会不想露脸？打开 MoriCam，戴上 3D 动物头套。**\
+通过 **OBS 虚拟摄像头** 接入腾讯会议。你眨眼，橘猫也眨眼。你转头，它也跟着转。衣服和房间照常入镜，离开座位时，橘猫会自己晃晃脑袋。
 
-[简体中文](README.zh-CN.md) · [Camera setup](docs/camera.md) · [Contributing](CONTRIBUTING.md)
+[English](README.en.md) · [视频会议接入](docs/camera.md) · [开发与测试](CONTRIBUTING.md)
 
-**[Download & install ↓](docs/install.md#download)　[Mac · Apple silicon](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
+**[下载与安装 ↓](docs/install.md)　[Mac · Apple 芯片](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
 
-Source install available now. Runs offline after setup, with no account. Try the animated preview with your camera off. The controls are in Simplified Chinese.
+当前提供源码安装。可离线运行，无需注册。只看待机动画不用开摄像头。
 
-| 1 · Tabby | 2 · Shiba Inu |
+| 1 · 橘猫 | 2 · 柴犬 |
 | :---: | :---: |
-| [![Tabby turning and blinking](docs/animals/tabby.webp)](docs/animals/tabby.webp) | [![Shiba Inu tilting its head](docs/animals/shiba.webp)](docs/animals/shiba.webp) |
-| **3 · Panda** | **4 · Capybara** |
-| [![Panda blinking](docs/animals/panda.webp)](docs/animals/panda.webp) | [![Capybara balancing a mandarin](docs/animals/capybara.webp)](docs/animals/capybara.webp) |
+| [![橘猫转头和眨眼](docs/animals/tabby.webp)](docs/animals/tabby.webp) | [![柴犬轻轻歪头](docs/animals/shiba.webp)](docs/animals/shiba.webp) |
+| **3 · 熊猫** | **4 · 水豚** |
+| [![熊猫眨眼](docs/animals/panda.webp)](docs/animals/panda.webp) | [![水豚顶着橘子晃动](docs/animals/capybara.webp)](docs/animals/capybara.webp) |
 
-These loops show standby mode. Select a preview to enlarge it. Press **1–4** in MoriCam to switch animals.
+以上是四款头套的待机动画。点动图可单独放大，运行时按数字键 **1～4** 切换。
 
-## Run from source
+## 从源码运行
 
-Install [Go 1.23 or newer](https://go.dev/dl/) and use Chrome or Edge with WebGL 2. In Terminal or PowerShell, run these commands from the extracted project root.
+安装 [Go 1.23 或更高版本](https://go.dev/dl/)，准备支持 WebGL 2 的 Chrome 或 Edge。在解压后的项目根目录打开终端或 PowerShell，依次运行以下命令。
 
 ```sh
 go run ./cmd/assets
 go run .
 ```
 
-The first command fetches pinned releases from npm and Google and verifies their SHA-256 hashes. Reruns reuse valid files in the ignored `public/vendor/` directory. Run `go run ./cmd/assets -check` to verify the files offline.
+首次运行会从 npm 和 Google 下载固定版本的运行库和模型并校验 SHA-256。文件保存在本机的 `public/vendor/`，不进入 Git。以后可用 `go run ./cmd/assets -check` 离线复核。
 
-![MoriCam with a live preview on the left and animal, scale and position controls on the right](docs/preview.png)
+![MoriCam 控制窗口，左侧为实时预览，右侧可切换动物、调整大小和位置](docs/preview.png)
 
-Select the physical camera and click **开启摄像头**. Mirroring affects only your local live preview. The output is 1280 × 720.
+选好实体摄像头，点「开启摄像头」。镜像选项只影响本机实时预览，输出分辨率为 1280 × 720。
 
-- **Step away.** If the camera stalls or the tracker detects zero or multiple faces, the animal switches to animated standby. Three consecutive valid frames restore the live view.
-- **Release the camera.** Press Esc in the control window. The animation continues. Re-enable the camera manually to go live again, including after a physical disconnection.
-- **Stop sending video.** Turn off video in your meeting app or stop the OBS virtual camera. A loaded viewer can keep animating even after the controller closes.
+- **暂时离开**　检测不到脸、检测到多人或摄像头停帧时，画面切换到待机动画。连续三帧重新检测到一张有效人脸后恢复实景。
+- **主动关闭摄像头**　在控制窗口按 Esc。动画继续播放，重新开启摄像头后才恢复实景。拔掉摄像头也需要重新连接并手动开启。
+- **停止向会议发送视频**　在会议应用里关闭视频或停止 OBS 虚拟摄像头。已加载的输出页在 MoriCam 退出后仍能播放动画。
 
-## Use it in a call
+## 接入腾讯会议和其他应用
 
-**Webcam → MoriCam → OBS Browser Source → OBS Virtual Camera → meeting app**
+先启动 MoriCam，再打开 [OBS Studio](https://obsproject.com/download)。新建空白场景，把「接入腾讯会议」里的绿色按钮拖到 OBS 预览区，启动虚拟摄像头，在会议软件中选择 **OBS Virtual Camera**。麦克风沿用原来的设备。
 
-Open [OBS Studio](https://obsproject.com/download) after MoriCam. Create an empty scene and drag the green link under **接入腾讯会议** into the preview. Start the [virtual camera](https://obsproject.com/kb/virtual-camera-guide), select **OBS Virtual Camera** in your meeting app and keep your usual microphone.
+**能同时开腾讯会议虚拟背景吗？** 可以试，但要先预览。腾讯会议会对合成画面再做人像分割，可能裁掉耳朵或胡须，也可能把待机动物当成背景。先转头，再按 Esc 检查待机画面。出现误抠时关闭腾讯会议的虚拟背景或背景虚化。[设置步骤与兼容范围](docs/camera.md)
 
-**Can I also use a virtual background in Tencent Meeting?** Try it in preview first. Background removal can clip ears or whiskers, or erase the whole animal during standby. Turn your head and press Esc to check both modes. Disable background replacement or blur if either view looks wrong. [Setup and compatibility](docs/camera.md)
+## 性能实测
 
-## Performance
+MoriCam 1.1 在 Apple M3、24 GB 内存的 Mac 上使用模拟摄像头，统计纯净输出页实际绘制的帧数。两档各测两轮，每轮 10 秒。
 
-MoriCam 1.1 on an Apple M3 Mac with 24 GB of memory, using simulated input. Each mode ran twice for 10 seconds. Frame rates count images drawn by the output page.
-
-| Mode | Output | Total CPU capacity used | Memory |
+| 模式 | 输出帧率 | 整机 CPU 占比 | 内存 |
 | --- | ---: | ---: | ---: |
-| Eco · 节能 | 14.8 fps | 7.5–7.8% | 1.20–1.38 GiB |
-| Smooth · 流畅 | 27.6–28.3 fps | 11.8% | 1.30–1.48 GiB |
+| 节能 | 14.8 fps | 7.5～7.8% | 1.20～1.38 GiB |
+| 流畅 | 27.6～28.3 fps | 11.8% | 1.30～1.48 GiB |
 
-Includes the browser, inference, rendering, relay and test harness. OBS and the meeting app were outside the measurement. [Method and individual runs](docs/performance.md)
+统计包括浏览器、模型推理、3D 渲染、本机传输和测试工具，未计入 OBS 与会议软件。[测试方法与原始数值](docs/performance.md)
 
-## Privacy and status
+## 隐私和兼容性
 
-MoriCam processes video locally. The viewer receives only the composite. The app listens on `127.0.0.1:17643` and does not record video or ask for microphone access. Treat control and viewer links as private.
+追踪和渲染在本机完成。MoriCam 只向本机输出页提供合成画面，不录制视频，不要求麦克风权限。请勿公开本机链接或 OBS 场景配置。**快速转头、遮挡、漏检和设备切换仍可能露出真人或背景。** [隐私说明](SECURITY.md)
 
-**The mask cannot guarantee anonymity.** Movement, occlusion, a missed second face or device switching can reveal people or the room. See [privacy and reporting](SECURITY.md).
+Mac 已通过模拟摄像头测试。Windows x64 已交叉编译。真实摄像头、OBS 和腾讯会议的端到端通话及虚拟背景叠加效果仍待实机验证。
 
-The browser flow was tested on Apple silicon with simulated camera input. Windows x64 is cross-compiled. Physical cameras, OBS and meeting clients, including virtual backgrounds, still need end-to-end testing.
+## 参与和授权
 
-## Credits and license
+项目使用 OpenAI Codex 辅助开发。四款动物由[代码建模](public/animals.js)，追踪使用 Google MediaPipe，渲染使用 Three.js，OBS 独立安装。
 
-Developed with AI assistance using OpenAI Codex. The animal meshes are generated in [animals.js](public/animals.js). Google MediaPipe supplies the tracking model and Three.js renders the characters. OBS is an external application.
-
-MoriCam's own code and artwork are available under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY.md) apply separately. Local builds embed the downloaded files. Review redistribution terms before sharing binaries.
+项目自有代码和美术资源采用 [MIT 许可证](LICENSE)。外部组件保留各自许可，详见[第三方说明](THIRD_PARTY.md)。本地编译的程序会嵌入下载的运行库和模型，公开分发二进制前请单独核查授权。

@@ -1,6 +1,6 @@
 # MoriCam 1.1 · 输出性能 / Output performance
 
-[中文首页](../README.zh-CN.md) · [English overview](../README.md)
+[中文首页](../README.md) · [English overview](../README.en.md)
 
 ## 720p · Apple M3
 

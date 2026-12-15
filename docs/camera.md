@@ -1,6 +1,6 @@
 # 从摄像头到会议窗口 · Camera setup
 
-[中文首页](../README.zh-CN.md) · [English overview](../README.md)
+[中文首页](../README.md) · [English overview](../README.en.md)
 
 ### 视频怎么传过去
 
