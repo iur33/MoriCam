@@ -338,6 +338,25 @@ input[type='range']::-webkit-slider-thumb {
   background: var(--forest);
   box-shadow: 0 1px 4px #28362b45;
 }
+.backdrop {
+  font-size: 13px;
+  padding-bottom: 14px;
+}
+.backdrop .modes button {
+  padding: 6px 11px;
+}
+.backdrop button:not([data-bg="off"])::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #76bca7;
+  margin-right: 5px;
+}
+.backdrop button[data-bg="blue"]::before {
+  background: #456385;
+}
 .quality {
   border-top: 1px solid var(--line);
   padding-top: 18px;

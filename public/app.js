@@ -1,4 +1,5 @@
 import { background, idlePose } from './standby.js';
+import { createBackdrop } from './backdrop.js';
 import { createStage, pets } from './animals.js';
 import { initTracking, pose } from './tracking.js';
 const $ = (s) => document.querySelector(s),
@@ -78,15 +79,17 @@ async function ping() {
   }
 }
 // Avoid JPEG work without a viewer. Ignore encodes from a previous camera session.
+let outputGeneration = 0;
 function publish() {
   if (!watching || sending || phase === 'closed') return;
   sending = true;
   const e = epoch,
+    generation = outputGeneration,
     currentPet = pet;
   out.toBlob(
     async (b) => {
       try {
-        if (e === epoch && b) await api('publish', b, currentPet);
+        if (e === epoch && generation === outputGeneration && b) await api('publish', b, currentPet);
       } catch {
         // The output page switches to its local animation until the link recovers.
       } finally {
@@ -109,6 +112,62 @@ function quality(v) {
   $('#eco').classList.toggle('active', v);
   $('#smooth').classList.toggle('active', !v);
 }
+let backdrop = null;
+let mode = 'off';
+let loadingBackdrop = false;
+let backdropFailed = false;
+
+function describeBackground() {
+  if (phase !== 'live') {
+    if (phase !== 'loading') $('#tip').textContent = mode === 'off'
+      ? '开启后仅在本机处理画面。追踪中断时，动物会自动进入待机动画。'
+      : '开启摄像头后生效。人像分割在本机运行，边缘可能漏出实景。';
+    return;
+  }
+  $('#tip').textContent = mode === 'off'
+    ? '失去追踪或检测到多人时，切换为动画。当前显示真实背景。'
+    : '本机替换背景，边缘可能漏出实景。建议关闭会议软件的背景特效。';
+}
+
+async function prepareBackdrop() {
+  if (loadingBackdrop || backdrop || mode === 'off' || phase !== 'live') return;
+  loadingBackdrop = true;
+  try {
+    const result = await createBackdrop(W, H);
+    if (mode === 'off' || phase !== 'live') result.close();
+    else backdrop = result;
+  } catch (err) {
+    if (mode !== 'off' && phase === 'live') backdropFailed = true;
+    console.error(err);
+  } finally {
+    loadingBackdrop = false;
+  }
+}
+
+function releaseBackdrop() {
+  backdrop?.close();
+  backdrop = null;
+  backdropFailed = false;
+}
+
+function selectBackground(next) {
+  if (next === mode && !backdropFailed) return;
+  mode = next;
+  outputGeneration++;
+  for (const button of document.querySelectorAll('[data-bg]')) {
+    const selected = button.dataset.bg === mode;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+  if (mode === 'off' || backdropFailed) releaseBackdrop();
+  if (phase === 'live') {
+    cover('切换背景');
+    api('clear').catch(() => {});
+    prepareBackdrop();
+  }
+  describeBackground();
+}
+
 // These controls affect only the local preview and composed output.
 function controls() {
   pets.forEach((p, i) => {
@@ -158,6 +217,8 @@ function controls() {
       el.oninput();
     }
   };
+  for (const button of document.querySelectorAll('[data-bg]'))
+    button.onclick = () => selectBackground(button.dataset.bg);
   $('#eco').onclick = () => quality(true);
   $('#smooth').onclick = () => quality(false);
   $('#start').onclick = () => (phase === 'live' || phase === 'loading' ? stop() : start());
@@ -276,6 +337,7 @@ async function refreshDevices() {
   if (list.some((x) => x.deviceId === id)) el.value = id;
 }
 function release() {
+  releaseBackdrop();
   const s = stream;
   stream = null;
   if (s) s.getTracks().forEach((t) => t.stop());
@@ -292,7 +354,7 @@ function stop() {
   $('#start span').textContent = '开启摄像头';
   $('#start').classList.remove('stop');
   $('#safe').textContent = '摄像头已关闭 · 仅显示演示动画';
-  $('#tip').textContent = '没有采集摄像头和麦克风。再次点击可恢复追踪。';
+  describeBackground();
   $('#source').disabled = false;
   api('clear').catch(() => {});
 }
@@ -352,7 +414,8 @@ async function start() {
     $('#mirror').onchange();
     $('#start span').textContent = '关闭摄像头';
     $('#safe').textContent = '单人追踪 · 按 Esc 停止采集';
-    $('#tip').textContent = '失去追踪或检测到多人时，切换为动画。实时模式会显示真实背景。';
+    describeBackground();
+    prepareBackdrop();
     refreshDevices().catch(() => {});
   } catch (ex) {
     if (e !== epoch) return;
@@ -395,11 +458,23 @@ function live(now) {
     cover(p.reason);
     return true;
   }
+  if (mode !== 'off' && (!backdrop || backdropFailed)) {
+    cover(backdropFailed ? '背景加载失败，请重选' : '正在准备虚拟背景');
+    return true;
+  }
   prev = p;
   if (++good < 3) {
     standby();
     status('动画待机 · 正在定位');
     return true;
+  }
+  let scene = frame;
+  if (mode !== 'off') {
+    scene = backdrop.paint(frame, now, mode);
+    if (!scene) {
+      cover('等待人像分割');
+      return true;
+    }
   }
   hideNotice();
   status('实时追踪', true);
@@ -410,7 +485,7 @@ function live(now) {
   ctx.rect(0, 0, W, H);
   ctx.ellipse(p.x, p.y, p.size * 0.84, p.size * 0.91, -p.roll, 0, 2 * Math.PI);
   ctx.clip('evenodd');
-  ctx.drawImage(frame, 0, 0);
+  ctx.drawImage(scene, 0, 0);
   ctx.restore();
   ctx.fillStyle = pets[pet].fur;
   ctx.beginPath();
@@ -438,10 +513,11 @@ function tick() {
       count = 0;
     }
   } catch (e) {
+    const liveFailure = phase === 'live';
     stop();
     error('渲染中断，请重新启动。' + e.message);
     console.error(e);
-    return;
+    if (!liveFailure) return;
   }
   loopId = setTimeout(tick, Math.max(1, 1000 / fps - performance.now() + now));
 }
@@ -457,7 +533,7 @@ async function run() {
     countAt = performance.now();
     tick();
   } catch (e) {
-    error('图形界面启动失败，请启用 Chrome 或 Edge 的图形加速。' + e.message);
+    error('图形界面启动失败，请检查浏览器的 WebGL 2 支持。' + e.message);
     console.error(e);
   }
 }

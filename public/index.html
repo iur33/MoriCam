@@ -96,6 +96,14 @@
           </button>
         </div>
         <div id="sliders"></div>
+        <div class="row backdrop">
+          <span id="bgTitle">虚拟背景</span>
+          <div class="modes" role="group" aria-labelledby="bgTitle">
+            <button data-bg="off" class="active" aria-pressed="true">关闭</button>
+            <button data-bg="mint" aria-pressed="false">薄荷</button>
+            <button data-bg="blue" aria-pressed="false">暮蓝</button>
+          </div>
+        </div>
         <div class="row quality">
           <span>运行模式</span>
           <div class="modes">
@@ -112,7 +120,7 @@
       </span>
       <button id="copy">复制 OBS 地址</button>
       <span class="spacer"></span>
-      <small>MoriCam &nbsp; / &nbsp; 1.1</small>
+      <small>MoriCam &nbsp; / &nbsp; 1.2</small>
     </footer>
     <dialog id="how">
       <div class="row">
@@ -150,7 +158,7 @@
       </ol>
       <p class="fine">
         每次使用时保持 MoriCam
-        窗口打开。此地址只在本机有效，请勿分享。合成画面保留真实背景，头套无法保证完全匿名。
+        窗口打开。此地址只在本机有效，请勿分享。默认保留真实背景。虚拟背景可能漏抠，头套无法保证完全匿名。
       </p>
       <button id="testView" class="sub">
         <svg><use href="#play" /></svg>

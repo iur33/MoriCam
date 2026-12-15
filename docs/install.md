@@ -27,6 +27,10 @@ With Go 1.23+ and macOS signing tools installed, run the following in Terminal f
 open dist/MoriCam.app
 ```
 
+Mac 默认通过 Safari 打开本机控制页，不修改系统默认浏览器。首次使用需单独同意 Safari 的相机请求。建议把控制页留在独立可见窗口。若切换标签后进入待机，返回控制页。如果需要原来的独立浏览器窗口，先退出 MoriCam，再在项目根目录执行 `MORICAM_BROWSER=chromium go run .`。
+
+Safari is preferred on macOS. Keep the controller visible. If background tabs pause, exit MoriCam and use `MORICAM_BROWSER=chromium go run .` for the dedicated Chromium window.
+
 ### Windows
 
 **Windows x64**
@@ -47,6 +51,6 @@ go build -trimpath -buildvcs=false -ldflags="-s -w -H=windowsgui" -o dist/MoriCa
 
 ### First launch
 
-两端都建议准备支持 WebGL 2 的 Chrome 或 Edge。应用默认只展示动画。需要开会时，再[接入 OBS 虚拟摄像头](camera.md)。如果启动时跳出旧版窗口，使用窗口右上角电源按钮退出旧服务，随后重新运行新版。先确认会议视频已停止。
+浏览器需支持 WebGL 2。应用默认只展示动画。需要开会时，再[接入 OBS 虚拟摄像头](camera.md)。如果启动时跳出旧版窗口，使用窗口右上角电源按钮退出旧服务，随后重新运行新版。先确认会议视频已停止。
 
-Use Chrome or Edge with WebGL 2. The animal moves without camera access. For meetings, follow the [OBS setup](camera.md). If an older controller opens, stop meeting video, exit the previous instance with the power button and launch the new version.
+Use a WebGL 2 browser. The animal moves without camera access. For meetings, follow the [OBS setup](camera.md). If an older controller opens, stop meeting video, exit the previous instance with the power button and launch the new version.

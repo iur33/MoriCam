@@ -7,9 +7,13 @@ import (
 	"runtime"
 )
 
-// Run the app in a dedicated browser window. Background throttling can otherwise
-// reduce a meeting to a single frame a second when the meeting covers the window.
+// Prefer Safari on macOS. The opt-in Chromium window disables background throttling.
 func openWindow(url string) bool {
+	if runtime.GOOS == "darwin" && os.Getenv("MORICAM_BROWSER") != "chromium" {
+		if err := exec.Command("/usr/bin/open", "-b", "com.apple.Safari", url).Run(); err == nil {
+			return true
+		}
+	}
 	root, e := os.UserCacheDir()
 	if e != nil {
 		return false

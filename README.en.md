@@ -1,7 +1,7 @@
 # MoriCam
 
 **Camera on, face off? Open MoriCam and put on a 3D animal mask.**\
-Join Tencent Meeting through **OBS Virtual Camera**. Blink or turn your head and your tabby follows along. Your clothes and surroundings stay in view. Step away and the tabby gently bobs its head in standby mode.
+Join Tencent Meeting through **OBS Virtual Camera**. Blink or turn your head and your tabby follows along. Keep your room visible or switch to a virtual background. Step away and the tabby gently bobs its head in standby mode.
 
 [简体中文](README.md) · [Camera setup](docs/camera.md) · [Contributing](CONTRIBUTING.md)
 
@@ -19,7 +19,7 @@ These loops show standby mode. Select a preview to enlarge it. Press **1–4** i
 
 ## Run from source
 
-Install [Go 1.23 or newer](https://go.dev/dl/) and use Chrome or Edge with WebGL 2. In Terminal or PowerShell, run these commands from the extracted project root.
+Install [Go 1.23 or newer](https://go.dev/dl/) and use a WebGL 2 browser. Mac opens Safari by default and Windows prefers Edge. In Terminal or PowerShell, run these commands from the extracted project root.
 
 ```sh
 go run ./cmd/assets
@@ -32,6 +32,8 @@ The first command fetches pinned releases from npm and Google and verifies their
 
 Select the physical camera and click **开启摄像头**. Mirroring affects only your local live preview. The output is 1280 × 720.
 
+- **Virtual background.** Select 薄荷 (mint) or 暮蓝 (blue) for local person segmentation. 关闭 (off, the default) shows your room. Turn off background effects in your meeting app and check the edges in preview.
+- **Safari.** Allow camera access when prompted. Keep the controller visible to avoid background throttling. See [browser options](docs/install.md#macos).
 - **Step away.** If the camera stalls or the tracker detects zero or multiple faces, the animal switches to animated standby. Three consecutive valid frames restore the live view.
 - **Release the camera.** Press Esc in the control window. The animation continues. Re-enable the camera manually to go live again, including after a physical disconnection.
 - **Stop sending video.** Turn off video in your meeting app or stop the OBS virtual camera. A loaded viewer can keep animating even after the controller closes.

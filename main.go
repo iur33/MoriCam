@@ -60,12 +60,12 @@ func openApp(url string) {
 	}
 	var c *exec.Cmd
 	if runtime.GOOS == "darwin" {
-		c = exec.Command("open", "-a", "Google Chrome", url)
+		c = exec.Command("/usr/bin/open", url)
 	} else {
 		c = exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", url)
 	}
-	if err := c.Run(); err != nil && runtime.GOOS == "darwin" {
-		exec.Command("open", url).Run()
+	if err := c.Run(); err != nil {
+		fmt.Fprintln(os.Stderr, "无法打开浏览器", err)
 	}
 }
 

@@ -17,6 +17,10 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     const ui = await browser.newPage({ viewport: { width: 1320, height: 850 } });
     const view = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const errors = [];
+    let modelRequests = 0;
+    ui.on('request', (r) => {
+      if (r.url().endsWith('/selfie.tflite')) modelRequests++;
+    });
     for (const page of [ui, view]) {
       page.on('pageerror', (e) => errors.push(e.message));
       page.setDefaultTimeout(9000);
@@ -86,6 +90,19 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
       const live = async () =>
         ui.waitForFunction(() => document.querySelector('#state').textContent === '实时追踪');
       await live();
+      assert.equal(modelRequests, 0, 'default mode must skip segmentation');
+      for (const [name, red] of [['mint', 182], ['blue', 31], ['off', 114]]) {
+        await ui.locator('[data-bg="' + name + '"]').click();
+        await live();
+        await ui.waitForFunction((red) => {
+          const ctx = document.querySelector('#out').getContext('2d');
+          return Math.abs(ctx.getImageData(2, 2, 1, 1).data[0] - red) < 8;
+        }, red);
+        if (name === 'blue' && process.env.MORICAM_BG_PREVIEW)
+          await ui.screenshot({ path: process.env.MORICAM_BG_PREVIEW });
+        console.log(name, 'background OK');
+      }
+      assert.equal(modelRequests, 1, 'presets share the same segmenter');
       for (const mode of ['blank', 'two', 'stall']) {
         await ui.evaluate((m) => (window.mode = m), mode);
         await ui.waitForFunction(() =>
@@ -96,6 +113,14 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
         await live();
         console.log(mode, 'standby and recovery OK');
       }
+      // A missing model must never silently restore the room.
+      await ui.route('**/selfie.tflite', (route) => route.abort());
+      await ui.locator('[data-bg="blue"]').click();
+      await ui.waitForFunction(() => document.querySelector('#state').textContent.includes('背景加载失败'));
+      await animated(ui, '#out');
+      await ui.locator('[data-bg="off"]').click();
+      await live();
+      console.log('model failure covered and manual recovery OK');
       await ui.keyboard.press('Escape');
       assert.equal(await ui.evaluate(() => window.fakeStream.getTracks()[0].readyState), 'ended');
     }

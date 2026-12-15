@@ -20,6 +20,11 @@ type Dependency struct {
 // A single file with no Member comes directly from the URL.
 var Dependencies = []Dependency{
 	{
+		URL:    "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/1/selfie_segmenter_landscape.tflite",
+		SHA256: "490e9ea734313e0de10fa0cd9e3c6133e36ea4db2b7a49bde9ef019f72796b8e",
+		Files:  []File{{"selfie.tflite", "", "490e9ea734313e0de10fa0cd9e3c6133e36ea4db2b7a49bde9ef019f72796b8e"}},
+	},
+	{
 		URL:    "https://registry.npmjs.org/three/-/three-0.174.0.tgz",
 		SHA256: "d8fb8a21fbad612ef248dae2c87d817d468fd57f062e5cf9f90570ae7a5778a6",
 		Files: []File{

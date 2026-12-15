@@ -99,7 +99,7 @@ func TestFrameLifecycle(t *testing.T) {
 
 func TestPublicFiles(t *testing.T) {
 	h := relay()
-	for _, path := range []string{"/", "/app.js", "/view.html", "/view.js", "/style.css", "/tracking.js", "/animals.js", "/mark.svg", "/standby.js", "/idle/0.webp", "/idle/1.webp", "/idle/2.webp", "/idle/3.webp"} {
+	for _, path := range []string{"/", "/app.js", "/view.html", "/view.js", "/style.css", "/tracking.js", "/backdrop.js", "/animals.js", "/mark.svg", "/standby.js", "/idle/0.webp", "/idle/1.webp", "/idle/2.webp", "/idle/3.webp"} {
 		w := call(h, "GET", path, "", nil)
 		if w.Code != 200 || w.Body.Len() == 0 || w.Header().Get("Content-Security-Policy") == "" {
 			t.Errorf("missing or unprotected %s", path)
