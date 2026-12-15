@@ -46,7 +46,7 @@ Open [OBS Studio](https://obsproject.com/download) after MoriCam. Create an empt
 
 ## Performance
 
-MoriCam 1.1 on an Apple M3 Mac with 24 GB of memory, using simulated input. Each mode ran twice for 10 seconds. Frame rates count images drawn by the output page.
+We tested MoriCam 1.1 on a Mac with Apple silicon using simulated camera input. Each mode ran twice for 10 seconds. Frame rates count images drawn by the output page.
 
 | Mode | Output | Total CPU capacity used | Memory |
 | --- | ---: | ---: | ---: |
