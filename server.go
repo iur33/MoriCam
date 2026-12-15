@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"net/http"
 	"path/filepath"
+	"runtime"
 	"sync"
 	"time"
 )
@@ -58,6 +59,19 @@ func relayWithOutput(addr, viewer, control string, reopen, shutdown func(), outp
 			return
 		}
 		switch r.URL.Path {
+		case "/vendor/face.task", "/vendor/selfie.tflite":
+			if !valid(r, control) || r.Method != http.MethodGet {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
+			_ = http.NewResponseController(w).SetWriteDeadline(time.Now().Add(95 * time.Second))
+			model, err := modelBytes(r.Context(), filepath.Base(r.URL.Path))
+			if err != nil {
+				http.Error(w, "Model unavailable", http.StatusServiceUnavailable)
+				return
+			}
+			h.Set("Content-Type", "application/octet-stream")
+			w.Write(model)
 		case "/reopen":
 			if r.Method != "POST" || r.Header.Get("Origin") != "" || r.Header.Get("Sec-Fetch-Site") != "" {
 				w.WriteHeader(http.StatusForbidden)
@@ -116,7 +130,7 @@ func relayWithOutput(addr, viewer, control string, reopen, shutdown func(), outp
 			}
 			if r.URL.Path == "/status" {
 				h.Set("Content-Type", "application/json")
-				fmt.Fprintf(w, `{"view":"%s/view.html#%s","watch":%t,"direct":%q}`, base, viewer, watching, direct)
+				fmt.Fprintf(w, `{"view":"%s/view.html#%s","watch":%t,"direct":%q,"platform":%q}`, base, viewer, watching, direct, runtime.GOOS)
 			}
 		case "/latest":
 			// A viewer may only read the latest composited frame. When caught

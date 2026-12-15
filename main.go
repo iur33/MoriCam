@@ -3,7 +3,6 @@ package main
 
 import (
 	"crypto/rand"
-	"embed"
 	"encoding/hex"
 	"fmt"
 	"io/fs"
@@ -17,9 +16,6 @@ import (
 
 	"moricam.local/app/internal/assets"
 )
-
-//go:embed public
-var web embed.FS
 
 const addr = "127.0.0.1:17643"
 const base = "http://" + addr
@@ -76,6 +72,9 @@ func main() {
 		panic(err)
 	}
 	for _, dep := range assets.Dependencies {
+		if fetchModels && modelFile(dep) {
+			continue
+		}
 		if err := dep.Verify(cache); err != nil {
 			fmt.Fprintln(os.Stderr, "Missing or invalid bundled files. Run go run ./cmd/assets and rebuild.", err)
 			os.Exit(1)

@@ -9,15 +9,30 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"sync"
 	"time"
 )
 
 const directTimeout = 600 * time.Millisecond
 
-// The Mac packaging script signs the helper into the app. Bare binaries
-// (including go run) and other platforms retain the OBS browser-source flow.
+// Bare binaries (including go run) retain the OBS browser-source flow.
 func bundledHelper() string {
+	if runtime.GOOS == "windows" {
+		exe, err := os.Executable()
+		if err != nil {
+			return ""
+		}
+		dir := filepath.Dir(exe)
+		if !strings.EqualFold(filepath.Base(dir), "bin") {
+			return ""
+		}
+		path := filepath.Join(dir, "MoriCamOutput.exe")
+		if info, err := os.Stat(path); err == nil && info.Mode().IsRegular() {
+			return path
+		}
+		return ""
+	}
 	if runtime.GOOS != "darwin" {
 		return ""
 	}
@@ -110,11 +125,16 @@ func (d *directOutput) start() {
 
 func (d *directOutput) stream(ctx context.Context, q chan packet) {
 	cmd := exec.CommandContext(ctx, d.helper)
+	configureOutput(cmd)
 	pipe, err := cmd.StdinPipe()
 	if err != nil {
 		return
 	}
 	defer pipe.Close()
+	// EOF lets the Windows helper stop the session-scoped camera normally.
+	if runtime.GOOS == "windows" {
+		cmd.Cancel = func() error { return pipe.Close() }
+	}
 	out, err := cmd.StdoutPipe()
 	if err != nil {
 		return

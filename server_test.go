@@ -118,6 +118,9 @@ func TestBundledFiles(t *testing.T) {
 	cache, _ := fs.Sub(web, "public/vendor")
 	allowed := map[string]bool{}
 	for _, d := range assets.Dependencies {
+		if fetchModels && modelFile(d) {
+			continue
+		}
 		if err := d.Verify(cache); err != nil {
 			t.Fatal(err)
 		}

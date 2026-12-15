@@ -33,3 +33,10 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+/native/windows/include/
+/native/windows/*.dll
+/native/windows/*.lib
+/native/windows/*.obj
+/native/windows/*.exp
+/native/windows/*.pdb

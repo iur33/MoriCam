@@ -9,7 +9,7 @@ function surface(w, h) {
   return canvas.getContext('2d');
 }
 
-export async function createBackdrop(w, h) {
+export async function createBackdrop(w, h, modelAssetBuffer) {
   const input = surface(256, 144);
   const matte = surface(256, 144);
   const alpha = matte.createImageData(256, 144);
@@ -19,7 +19,7 @@ export async function createBackdrop(w, h) {
   blue.addColorStop(1, '#567695');
   const wasm = await FilesetResolver.forVisionTasks('/vendor/wasm');
   const model = await ImageSegmenter.createFromOptions(wasm, {
-    baseOptions: { modelAssetPath: '/vendor/selfie.tflite', delegate: 'CPU' },
+    baseOptions: { modelAssetBuffer, delegate: 'CPU' },
     runningMode: 'VIDEO',
     outputCategoryMask: false,
     outputConfidenceMasks: true,

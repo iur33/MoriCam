@@ -1,15 +1,13 @@
 # MoriCam 1.2
 
 **开会不想露脸？打开 MoriCam，戴上 3D 动物头套。**\
-通过 **OBS 虚拟摄像头** 接入腾讯会议。你眨眼，橘猫也眨眼。你转头，它也跟着转。你可以保留房间，也可以换上虚拟背景。离开座位时，橘猫会自己晃晃脑袋。
+使用虚拟摄像头接入腾讯会议。你眨眼，橘猫也眨眼。你转头，它也跟着转。你可以保留房间，也可以换上虚拟背景。离开座位时，橘猫会自己晃晃脑袋。
 
 [English](README.en.md) · [视频会议接入](docs/camera.md) · [开发与测试](CONTRIBUTING.md)
 
-**[下载与安装 ↓](docs/install.md)　[Mac · Apple 芯片](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
+**[下载 macOS · Apple 芯片](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-macOS-AppleSilicon.zip)　[下载 Windows 11 · x64](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-Windows11-x64.zip)**
 
-**Mac 直连**　[打包后的 Mac 应用](docs/install.md#macos)默认用 Safari，点「启动虚拟摄像头」即可向 OBS 相机扩展发送画面。首次需要安装 OBS 并允许相机扩展，之后无需打开 OBS 主程序。Windows 和直接运行源码时仍使用 OBS 浏览器源。
-
-当前提供源码安装。可离线运行，无需注册。只看待机动画不用开摄像头。
+[安装和使用指南](docs/Guide.txt) · Mac 首次启用 OBS 相机扩展，此后默认打开 Safari。Windows 11 使用原生虚拟摄像头，优先打开 Edge，无需 OBS。首次使用追踪或背景时各下载一次模型，缓存后可离线使用。
 
 | 1 · 橘猫 | 2 · 柴犬 |
 | :---: | :---: |
@@ -44,7 +42,9 @@ go run .
 
 **Mac 应用**　关闭 OBS 主程序，点「启动虚拟摄像头」。在会议设置中选择 **OBS Virtual Camera**，先预览待机动物，再根据需要开启实体摄像头。离开时点「停止虚拟摄像头」。若直连不可用，先停止直连再按下方步骤操作。
 
-**Windows 和兼容模式**　先启动 MoriCam，再打开 [OBS Studio](https://obsproject.com/download)。新建空白场景，把「接入腾讯会议」（Mac 应用中为「接入说明」）里的绿色按钮拖到 OBS 预览区，启动虚拟摄像头，在会议软件中选择 **OBS Virtual Camera**。麦克风沿用原来的设备。
+**Windows 11 安装版**　从开始菜单打开 MoriCam，点「启动虚拟摄像头」，在腾讯会议视频设置中选择名称以 **MoriCam** 开头的摄像头，确认预览有待机动画。停止输出后该设备消失。[Windows 开发说明](docs/windows.md)
+
+**源码运行和 OBS 兼容模式**　先启动 MoriCam，再打开 [OBS Studio](https://obsproject.com/download)。新建空白场景，把「接入腾讯会议」（Mac 应用中为「接入说明」）里的绿色按钮拖到 OBS 预览区，启动虚拟摄像头，在会议软件中选择 **OBS Virtual Camera**。麦克风沿用原来的设备。
 
 **能同时开腾讯会议虚拟背景吗？** 可以试，但要先预览。腾讯会议会对合成画面再做人像分割，可能裁掉耳朵或胡须，也可能把待机动物当成背景。先转头，再按 Esc 检查待机画面。出现误抠时关闭腾讯会议的虚拟背景或背景虚化。[设置步骤与兼容范围](docs/camera.md)
 
@@ -63,10 +63,10 @@ go run .
 
 追踪和渲染在本机完成。MoriCam 只向本机输出页提供合成画面，不录制视频，不要求麦克风权限。请勿公开本机链接或 OBS 场景配置。**快速转头、遮挡、漏检和设备切换仍可能露出真人或背景。** [隐私说明](SECURITY.md)
 
-Mac 已通过模拟摄像头测试，并从 OBS 相机扩展回读了 720p 待机动画。Windows x64 已交叉编译。真实摄像头、OBS 和腾讯会议的端到端通话及虚拟背景叠加效果仍待实机验证。
+Mac 已通过模拟摄像头测试，并从 OBS 相机扩展回读了 720p 待机动画。Windows 11 已以模拟输入回读原生虚拟摄像头。真实摄像头、OBS 和腾讯会议的端到端通话及虚拟背景叠加效果仍待实机验证。
 
 ## 参与和授权
 
 项目使用 OpenAI Codex 辅助开发。四款动物由[代码建模](public/animals.js)，追踪使用 Google MediaPipe，渲染使用 Three.js，OBS 独立安装。
 
-项目自有代码和美术资源采用 [MIT 许可证](LICENSE)。外部组件保留各自许可，详见[第三方说明](licenses/THIRD_PARTY.md)。本地编译的程序会嵌入下载的运行库和模型，公开分发二进制前请单独核查授权。
+项目自有代码和美术资源采用 [MIT 许可证](LICENSE)。外部组件保留各自许可，详见[第三方说明](licenses/THIRD_PARTY.md)。本地默认构建包含模型。公开包使用 release 构建标签，不含模型。

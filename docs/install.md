@@ -6,9 +6,11 @@
 
 **[macOS](#macos) · [Windows](#windows) · [Go](https://go.dev/dl/) · [OBS Studio](https://obsproject.com/download)**
 
-本仓库提供源码。打开 GitHub 仓库首页，点击 **Code → Download ZIP** 并解压，进入含 `go.mod` 的目录。已经获得本地编译包的用户可以直接看下方对应平台的步骤。当前没有公开的预编译发行包。
+[直接下载 Mac 或 Windows 安装包](https://github.com/iur33/MoriCam/releases/latest) · [安装与使用步骤](Guide.txt) · [Windows 原生组件构建](windows.md)
 
-On the GitHub repository home page, choose **Code → Download ZIP**, extract the [source archive](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) and open the folder containing `go.mod`. No public prebuilt release is available. If you already have a locally built copy, skip the source steps.
+以下是从源码构建的方法。请下载 [main 分支源代码](https://github.com/iur33/MoriCam/archive/refs/heads/main.zip)，解压后进入包含 go.mod 的目录。
+
+For a prebuilt package, use [Releases](https://github.com/iur33/MoriCam/releases/latest). For development, clone the main branch. The default branch only contains the download guide.
 
 ### macOS
 
@@ -38,7 +40,11 @@ Safari is preferred on macOS. Keep the controller visible. If background tabs pa
 
 ### Windows
 
-**Windows x64**
+**Windows 11 x64**
+
+发布包请运行 MoriCam-Setup.exe 后从开始菜单打开 MoriCam。下方命令只生成 OBS 兼容版本。
+
+For the native camera, run MoriCam-Setup.exe from the release archive and launch MoriCam from Start. The commands below only build the OBS-compatible version.
 
 - 已有本地构建包时，完整解压后运行 MoriCam.exe。程序未做商业签名，请先确认来源。
 - With a local build, extract the entire folder before opening MoriCam.exe. Use a trusted source for unsigned software.
@@ -56,6 +62,6 @@ go build -trimpath -buildvcs=false -ldflags="-s -w -H=windowsgui" -o dist/MoriCa
 
 ### First launch
 
-浏览器需支持 WebGL 2。应用默认只展示动画。需要开会时，再[接入 OBS 虚拟摄像头](camera.md)。如果启动时跳出旧版窗口，使用窗口右上角电源按钮退出旧服务，随后重新运行新版。先确认会议视频已停止。
+浏览器需支持 WebGL 2。应用默认只展示动画。需要开会时，再[接入虚拟摄像头](camera.md)。如果启动时跳出旧版窗口，使用窗口右上角电源按钮退出旧服务，随后重新运行新版。先确认会议视频已停止。
 
-Use a WebGL 2 browser. The animal moves without camera access. For meetings, follow the [OBS setup](camera.md). If an older controller opens, stop meeting video, exit the previous instance with the power button and launch the new version.
+Use a WebGL 2 browser. The animal moves without camera access. For meetings, follow the [camera setup](camera.md). If an older controller opens, stop meeting video, exit the previous instance with the power button and launch the new version.

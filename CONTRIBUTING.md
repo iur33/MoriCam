@@ -4,6 +4,8 @@ MoriCam uses Go's standard library and native browser modules. Go 1.23+ builds t
 
 ## Development
 
+Clone the **main** branch and target it for pull requests. The default branch contains the download guide from docs/home.md. See [Windows native builds](docs/windows.md) for the installer. Public builds must pass `-tags release` to Go to omit model files. For the Mac package, build dist/MoriCam with that tag before running scripts/package-mac.sh. Include docs/Guide.txt in both archives.
+
 From the repository root, run the following commands.
 
 ```sh

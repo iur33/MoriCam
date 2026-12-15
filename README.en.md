@@ -1,15 +1,17 @@
 # MoriCam 1.2
 
 **Camera on, face off? Open MoriCam and put on a 3D animal mask.**\
-Join Tencent Meeting through **OBS Virtual Camera**. Blink or turn your head and your tabby follows along. Keep your room visible or switch to a virtual background. Step away and the tabby gently bobs its head in standby mode.
+Join Tencent Meeting with a virtual camera. Blink or turn your head and your tabby follows along. Keep your room visible or switch to a virtual background. Step away and the tabby gently bobs its head in standby mode.
 
 [简体中文](README.md) · [Camera setup](docs/camera.md) · [Contributing](CONTRIBUTING.md)
 
 **[Download & install ↓](docs/install.md#download)　[Mac · Apple silicon](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
 
-**Mac Direct** · [Package the Mac app](docs/install.md#macos) to use Safari and send frames directly to the OBS camera extension. Install OBS and approve its camera extension once. OBS Studio can stay closed afterwards. Windows and unpackaged builds use an OBS browser source.
+**Mac Direct** · [Package the Mac app](docs/install.md#macos) to use Safari and send frames directly to the OBS camera extension. Install OBS and approve its camera extension once. OBS Studio can stay closed afterwards. Unpackaged builds use an OBS browser source.
 
-Source install available now. Runs offline after setup, with no account. Try the animated preview with your camera off. The controls are in Simplified Chinese.
+**Windows 11 x64** · Extract the [release](https://github.com/iur33/MoriCam/releases/latest), run MoriCam-Setup.exe as administrator, and open MoriCam from Start. Click **启动虚拟摄像头**, then select **MoriCam** in the meeting preview. No OBS required.
+
+The [Mac and Windows packages](https://github.com/iur33/MoriCam/releases/latest) fetch each model from Google on first use. Verified models are cached for offline use. Try the animated preview with your camera off. The controls are in Simplified Chinese.
 
 | 1 · Tabby | 2 · Shiba Inu |
 | :---: | :---: |
@@ -42,11 +44,11 @@ Select the physical camera and click **开启摄像头**. Mirroring affects only
 
 ## Use it in a call
 
-**Webcam → MoriCam → OBS Browser Source → OBS Virtual Camera → meeting app**
+**Webcam → MoriCam → system virtual camera → meeting app**
 
 **Packaged Mac app** · Quit OBS Studio, click **启动虚拟摄像头** and preview **OBS Virtual Camera** in your meeting app. Click **停止虚拟摄像头** before switching to the browser-source workflow.
 
-**Windows and compatibility mode** · Open [OBS Studio](https://obsproject.com/download) after MoriCam. Create an empty scene and drag the green link under **接入腾讯会议** (**接入说明** on Mac) into the preview. Start the [virtual camera](https://obsproject.com/kb/virtual-camera-guide), select **OBS Virtual Camera** in your meeting app and keep your usual microphone.
+**Browser-source compatibility mode** · Open [OBS Studio](https://obsproject.com/download) after MoriCam. Create an empty scene and drag the green link under **接入腾讯会议** (**接入说明** on Mac) into the preview. Start the [virtual camera](https://obsproject.com/kb/virtual-camera-guide), select **OBS Virtual Camera** in your meeting app and keep your usual microphone.
 
 **Can I also use a virtual background in Tencent Meeting?** Try it in preview first. Background removal can clip ears or whiskers, or erase the whole animal during standby. Turn your head and press Esc to check both modes. Disable background replacement or blur if either view looks wrong. [Setup and compatibility](docs/camera.md)
 
@@ -69,7 +71,7 @@ MoriCam processes video locally. The viewer receives only the composite. The app
 
 **The mask cannot guarantee anonymity.** Movement, occlusion, a missed second face or device switching can reveal people or the room. See [privacy and reporting](SECURITY.md).
 
-The browser flow was tested on Apple silicon with simulated camera input. Windows x64 is cross-compiled. Physical cameras, OBS and meeting clients, including virtual backgrounds, still need end-to-end testing.
+The browser flow was tested on Apple silicon with simulated camera input. Windows 11 native camera output was read back using simulated input. Physical cameras, OBS and meeting clients, including virtual backgrounds, still need end-to-end testing.
 
 ## Credits and license
 

@@ -9,7 +9,11 @@
 3. 直连只传合成画面。浏览器超过 600 毫秒未发新帧时，本机服务会改发当前动物的待机动画。退出应用、服务停止或扩展失效都会中断输出。直连状态不能确认会议端已收到视频。
 4. 点击「停止虚拟摄像头」再使用兼容模式。若直连失败，检查 OBS 相机扩展是否已启用、其他程序是否正在向同一设备输出。不要同时启动两路虚拟摄像头输出。
 
-### Windows 和 OBS 兼容模式
+### Windows 11 原生虚拟摄像头
+
+安装后从开始菜单打开 MoriCam。点「启动虚拟摄像头」，在会议设置里选择名称以 MoriCam 开头的设备。先预览待机动画，再按需开启实体摄像头。无需 OBS。找不到设备时请先检查 Windows 相机权限和输出状态，重新打开会议软件。停止输出前先关闭会议视频。
+
+### OBS 兼容模式
 
 ```text
 实体摄像头 → MoriCam 人脸追踪、3D 合成
@@ -32,7 +36,7 @@ MoriCam 调用实体摄像头。OBS 读取已经合成的画面，再向系统�
 
 | 场景 | 判断方法 |
 | --- | --- |
-| 桌面会议、录制软件 | 在摄像头列表里寻找 OBS Virtual Camera，选择后确认预览 |
+| 桌面会议、录制软件 | 在摄像头列表里寻找 MoriCam（Windows 安装版）或 OBS Virtual Camera，选择后确认预览 |
 | 使用摄像头的网站 | 网站需有摄像头权限。检查网页和浏览器的摄像头设置 |
 | 固定使用实体摄像头、限制虚拟设备的应用 | 可能无法使用。遵守场景和组织要求 |
 | 手机端 | 本项目只给运行 MoriCam 的电脑提供视频源，手机不会自动获得该设备 |
@@ -43,9 +47,9 @@ MoriCam 调用实体摄像头。OBS 读取已经合成的画面，再向系统�
 
 ### 腾讯会议虚拟背景可以和头套一起用吗？
 
-可以先试，尚未实测具体客户端的叠加效果。[腾讯会议的虚拟背景](https://cloud.tencent.com/document/product/1095/53925?lang=zh)依赖人像分割。它会处理 OBS 传入的合成画面，耳朵和胡须可能被裁掉。没有真人身体的待机动画也可能被整体判成背景。
+可以先试，尚未实测具体客户端的叠加效果。[腾讯会议的虚拟背景](https://cloud.tencent.com/document/product/1095/53925?lang=zh)依赖人像分割。它会处理 虚拟摄像头传入的合成画面，耳朵和胡须可能被裁掉。没有真人身体的待机动画也可能被整体判成背景。
 
-1. 先在腾讯会议的视频设置里选择 OBS Virtual Camera，关闭背景特效，检查正常画面。
+1. 先在腾讯会议的视频设置里选择对应的虚拟摄像头，关闭背景特效，检查正常画面。
 2. 打开虚拟背景或背景虚化，左右转头，看看耳朵和胡须是否完整。
 3. 在 MoriCam 控制窗口按 Esc，回到腾讯会议预览，检查待机动物是否还在。确认效果后重新开启实体摄像头。
 4. 如果画面被误抠，关闭腾讯会议的背景处理。如果 MoriCam 的虚拟背景也已关闭，实景里会重新显示房间，请在开视频前检查。
@@ -65,7 +69,9 @@ MoriCam 调用实体摄像头。OBS 读取已经合成的画面，再向系统�
 
 **Mac Direct** · Install OBS, activate its camera extension once, stop OBS output and quit OBS. Open the packaged app, click **启动虚拟摄像头**, then preview **OBS Virtual Camera** in your meeting app. The local service supplies standby animation after a 600 ms gap. Quitting the app stops Direct. Stop Direct before starting OBS output.
 
-**Windows and browser-source mode**
+**Windows 11** · Start virtual output and select MoriCam in the meeting preview. Stop meeting video before stopping output.
+
+**Browser-source mode**
 
 1. Start MoriCam, then OBS. Create an empty scene. Keep the camera off for the first test.
 2. Click **接入腾讯会议** (**接入说明** on Mac) and drag the green link into the OBS preview. Alternatively add a Browser Source, paste the URL from **复制 OBS 地址**, set 1280 × 720 and fit the source to the canvas.

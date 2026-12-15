@@ -53,7 +53,7 @@ function error(m) {
   $('#fail').textContent = m || '';
 }
 const toggle = $('#direct');
-let direct = 'unavailable';
+let direct = 'unavailable', nativeWindows = false;
 toggle.onclick = async () => {
   toggle.disabled = true;
   try {
@@ -76,6 +76,15 @@ function updateWatch(v) {
     toggle.classList.toggle('stop', direct === 'on');
     toggle.textContent = direct === 'on' ? '停止虚拟摄像头' :
       direct === 'starting' ? '正在连接…' : '启动虚拟摄像头';
+    if (nativeWindows) {
+      toggle.title = '只在本次使用期间启用 MoriCam 虚拟摄像头';
+      $('#directHelp').textContent = '在主界面点「启动虚拟摄像头」，然后在腾讯会议的视频设置里选择名称以 MoriCam 开头的摄像头。无需安装 OBS。请先预览动画，再按需开启实体摄像头。点「停止虚拟摄像头」可移除本次设备。';
+      $('#how ol').hidden = $('#copy').hidden = true;
+      $('#connection').textContent = direct === 'on' ? '已启动 · 请在会议设置中选择 MoriCam' :
+        direct === 'failed' ? '启动失败，请检查 Windows 相机权限和 MoriCam 组件' :
+        direct === 'starting' ? '正在启动 Windows 虚拟摄像头…' : 'Windows 11 原生虚拟摄像头';
+      return;
+    }
     $('#connection').textContent = direct === 'on' ? '直连中 · 请在会议预览选择 OBS Virtual Camera' :
       direct === 'failed' ? '直连失败，请检查 OBS 相机扩展后重试' :
       v ? '纯净输出已连接' : '直连需启用 OBS 相机扩展，无需打开 OBS';
@@ -93,7 +102,12 @@ async function ping() {
       'view.html#',
       'view.html?layer-name=MoriCam&layer-width=1280&layer-height=720#',
     );
+    nativeWindows = data.platform === 'windows';
     direct = data.direct || 'unavailable';
+    if (nativeWindows && direct !== 'unavailable') {
+      $('#quit p').textContent = '退出会停止虚拟摄像头并移除本次设备。';
+      $('#how .fine').textContent = '保持 MoriCam 控制窗口打开。默认显示真实背景，虚拟背景也可能漏抠。';
+    }
     updateWatch(data.watch);
     if (failed) {
       failed = false;
@@ -157,11 +171,17 @@ function describeBackground() {
     : '本机替换背景，边缘可能漏出实景。建议关闭会议软件的背景特效。';
 }
 
+async function loadModel(name) {
+  const response = await fetch('/vendor/' + name, { headers: { 'X-Mori-Key': key } });
+  if (!response.ok) throw Error('模型加载失败，首次使用需联网访问 Google 模型存储。请检查网络后重试。');
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 async function prepareBackdrop() {
   if (loadingBackdrop || backdrop || mode === 'off' || phase !== 'live') return;
   loadingBackdrop = true;
   try {
-    const result = await createBackdrop(W, H);
+    const result = await createBackdrop(W, H, await loadModel("selfie.tflite"));
     if (mode === 'off' || phase !== 'live') result.close();
     else backdrop = result;
   } catch (err) {
@@ -400,7 +420,7 @@ async function start() {
   $('#tip').textContent = '只请求摄像头权限，不访问麦克风。';
   try {
     if (!tracking)
-      tracking = initTracking().catch((err) => {
+      tracking = loadModel("face.task").then(initTracking).catch((err) => {
         tracking = null;
         throw err;
       });
@@ -487,7 +507,7 @@ function live(now) {
     return true;
   }
   if (mode !== 'off' && (!backdrop || backdropFailed)) {
-    cover(backdropFailed ? '背景加载失败，请重选' : '正在准备虚拟背景');
+    cover(backdropFailed ? '背景加载失败，请检查网络后重选' : '正在准备虚拟背景');
     return true;
   }
   prev = p;

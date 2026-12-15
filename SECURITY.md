@@ -4,6 +4,9 @@ MoriCam is designed for one trusted local desktop user. It binds to IPv4 loopbac
 
 ## Data flow
 
+- Public builds download two models on first use from storage.googleapis.com over HTTPS, one per feature. Google receives the connection metadata including the IP address. Requests contain no camera frames or local access keys. Verified models are cached under MoriCam/Models in the user cache directory.
+- The Windows installer registers a Media Foundation source under Program Files. Only installation and removal require elevation. The helper creates a current-user session camera and sends composite NV12 frames to the local Windows camera service. Stop meeting video before stopping the virtual camera because applications may switch inputs.
+
 - A user gesture starts the camera. The browser handles source frames and local tracking. The app does not request a microphone or save recordings. The relay temporarily keeps the latest composited JPEG in memory. New viewers cannot retrieve an expired frame.
 - In the packaged Mac app, the controller can start a signed local helper. It receives composite frames over a pipe and writes to OBS Virtual Camera. Other local apps with camera access may receive that video. Stop output before leaving the app.
 - The controller link changes on startup. The viewer link includes a separate persistent viewing key so OBS can reuse it. Both links are private. Avoid sharing browser history, scene exports, diagnostic dumps or screenshots of URLs.

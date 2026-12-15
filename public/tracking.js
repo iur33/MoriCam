@@ -1,10 +1,10 @@
 // Camera coordinates are never mirrored. The preview alone is mirrored by CSS.
 import { FaceLandmarker, FilesetResolver } from './vendor/vision_bundle.mjs';
 import { Matrix4, Euler } from './vendor/three.module.min.js';
-export async function initTracking() {
+export async function initTracking(modelAssetBuffer) {
   const wasm = await FilesetResolver.forVisionTasks('/vendor/wasm');
   return FaceLandmarker.createFromOptions(wasm, {
-    baseOptions: { modelAssetPath: '/vendor/face.task', delegate: 'CPU' },
+    baseOptions: { modelAssetBuffer, delegate: 'CPU' },
     runningMode: 'VIDEO',
     numFaces: 2,
     minFaceDetectionConfidence: 0.6,

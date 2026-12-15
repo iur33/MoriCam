@@ -4,8 +4,8 @@
 <key>CFBundleIdentifier</key><string>local.moricam.studio</string>
 <key>CFBundleName</key><string>MoriCam</string>
 <key>CFBundleDisplayName</key><string>MoriCam</string>
-<key>CFBundleVersion</key><string>4</string>
-<key>CFBundleShortVersionString</key><string>1.2</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleShortVersionString</key><string>1.2.0</string>
 <key>CFBundleExecutable</key><string>MoriCam</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>MoriCam.icns</string>
