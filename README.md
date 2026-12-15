@@ -63,4 +63,4 @@ Mac 已通过模拟摄像头测试。Windows x64 已交叉编译。真实摄像�
 
 项目使用 OpenAI Codex 辅助开发。四款动物由[代码建模](public/animals.js)，追踪使用 Google MediaPipe，渲染使用 Three.js，OBS 独立安装。
 
-项目自有代码和美术资源采用 [MIT 许可证](LICENSE)。外部组件保留各自许可，详见[第三方说明](THIRD_PARTY.md)。本地编译的程序会嵌入下载的运行库和模型，公开分发二进制前请单独核查授权。
+项目自有代码和美术资源采用 [MIT 许可证](LICENSE)。外部组件保留各自许可，详见[第三方说明](licenses/THIRD_PARTY.md)。本地编译的程序会嵌入下载的运行库和模型，公开分发二进制前请单独核查授权。

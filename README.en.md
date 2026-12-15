@@ -67,4 +67,4 @@ The browser flow was tested on Apple silicon with simulated camera input. Window
 
 Developed with AI assistance using OpenAI Codex. The animal meshes are generated in [animals.js](public/animals.js). Google MediaPipe supplies the tracking model and Three.js renders the characters. OBS is an external application.
 
-MoriCam's own code and artwork are available under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY.md) apply separately. Local builds embed the downloaded files. Review redistribution terms before sharing binaries.
+MoriCam's own code and artwork are available under the [MIT License](LICENSE). [Third-party notices](licenses/THIRD_PARTY.md) apply separately. Local builds embed the downloaded files. Review redistribution terms before sharing binaries.

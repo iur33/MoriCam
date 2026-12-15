@@ -22,7 +22,9 @@ Stop a running copy before launching another on the same port. The frontend is e
 | internal/assets, cmd/assets | Fixed dependency hashes and local preparation |
 | public/tracking.js, public/animals.js | Pose filtering and 3D models |
 | public/app.js, public/standby.js, public/view.js | Capture, compositing, shared idle motion and OBS output |
-| scripts | Local macOS packaging, browser tests and standby artwork |
+| scripts | Packaging, browser tests and animation renderers |
+| scripts/macos | App icon and bundle metadata |
+| licenses | Third-party notices and license texts |
 
 ## Local builds
 
@@ -57,4 +59,4 @@ To regenerate the four animated previews after changing the animals, prepare the
 - Run `gofmt` on edited Go files, then run the checks above. Run `go test -race ./...` where supported.
 - Keep changes focused. Include platform, expected behavior, actual behavior and test steps. Prefer the camera-free demo for screenshots.
 - Keep credentials, recorded frames, downloaded assets, compiled programs and OBS profiles out of Git. Check `git diff --cached --check` and `git diff --cached --stat`.
-- Document the provenance and terms of new dependencies. Review [distribution notes](THIRD_PARTY.md) separately before sharing binaries.
+- Document the provenance and terms of new dependencies. Review [distribution notes](licenses/THIRD_PARTY.md) separately before sharing binaries.
