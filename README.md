@@ -1,72 +1,58 @@
-# MoriCam 1.2
+# MoriCam
 
-**开会不想露脸？打开 MoriCam，戴上 3D 动物头套。**\
-使用虚拟摄像头接入腾讯会议。你眨眼，橘猫也眨眼。你转头，它也跟着转。你可以保留房间，也可以换上虚拟背景。离开座位时，橘猫会自己晃晃脑袋。
+**开会不想露脸？打开 MoriCam，戴上 3D 动物头套。**
 
-[English](README.en.md) · [视频会议接入](docs/camera.md) · [开发与测试](CONTRIBUTING.md)
+MoriCam 是一款桌面虚拟摄像头。你眨眼，橘猫也眨眼。你离开座位，它会自己晃晃脑袋。在腾讯会议等支持虚拟摄像头的应用中，选对摄像头就能用。
 
-**[下载 macOS · Apple 芯片](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-macOS-AppleSilicon.zip)　[下载 Windows 11 · x64](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-Windows11-x64.zip)**
+| 选择系统下载 · v1.2.0 | 默认打开方式 | 会议里选择的摄像头 |
+| --- | --- | --- |
+| **[下载 macOS · Apple 芯片 ↓](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-macOS-AppleSilicon.zip)** | Safari | **OBS Virtual Camera** · 首次需启用 OBS 扩展 |
+| **[下载 Windows 11 · x64 ↓](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-Windows11-x64.zip)** | Edge | **MoriCam** · 无需 OBS |
 
-[安装和使用指南](docs/Guide.txt) · Mac 首次启用 OBS 相机扩展，此后默认打开 Safari。Windows 11 使用原生虚拟摄像头，优先打开 Edge，无需 OBS。首次使用追踪或背景时各下载一次模型，缓存后可离线使用。
+[Mac 安装](#macos) · [Windows 安装](#windows) · [如何使用](#usage) · [发布说明与校验值](https://github.com/iur33/MoriCam/releases/tag/v1.2.0) · [源代码](https://github.com/iur33/MoriCam/tree/main) · [English](https://github.com/iur33/MoriCam/blob/main/README.en.md)
 
 | 1 · 橘猫 | 2 · 柴犬 |
 | :---: | :---: |
-| [![橘猫转头和眨眼](docs/animals/tabby.webp)](docs/animals/tabby.webp) | [![柴犬轻轻歪头](docs/animals/shiba.webp)](docs/animals/shiba.webp) |
+| ![橘猫](https://raw.githubusercontent.com/iur33/MoriCam/v1.2.0/docs/animals/tabby.webp) | ![柴犬](https://raw.githubusercontent.com/iur33/MoriCam/v1.2.0/docs/animals/shiba.webp) |
 | **3 · 熊猫** | **4 · 水豚** |
-| [![熊猫眨眼](docs/animals/panda.webp)](docs/animals/panda.webp) | [![水豚顶着橘子晃动](docs/animals/capybara.webp)](docs/animals/capybara.webp) |
+| ![熊猫](https://raw.githubusercontent.com/iur33/MoriCam/v1.2.0/docs/animals/panda.webp) | ![水豚](https://raw.githubusercontent.com/iur33/MoriCam/v1.2.0/docs/animals/capybara.webp) |
 
-以上是四款头套的待机动画。点动图可单独放大，运行时按数字键 **1～4** 切换。
+<a id="macos"></a>
+## Mac 安装与接入
 
-## 从源码运行
+适用于 **Apple 芯片 Mac，macOS 13 或更新版本**。Mac 应用未公证，Windows 安装程序未做商业签名。请核对下载来源，若系统阻止安装，可[从源码构建](https://github.com/iur33/MoriCam/blob/main/docs/install.md)。
 
-安装 [Go 1.23 或更高版本](https://go.dev/dl/)，浏览器需支持 WebGL 2。Mac 默认用 Safari，Windows 优先用 Edge。在解压后的项目根目录打开终端或 PowerShell，依次运行以下命令。
+1. 解压下载包，退出旧版，将 **MoriCam.app** 拖到「应用程序」替换旧版。直连已集成，旧版 MoriCam Direct 可以移除。
+2. **首次使用**请安装 [OBS Studio](https://obsproject.com/download)，在 OBS 中点「启动虚拟摄像头」。如系统提示，在「系统设置 → 通用 → 登录项与扩展 → 摄像头扩展」允许 OBS。旧版系统按弹窗指引操作。授权后停止 OBS 输出并退出 OBS。
+3. 打开 MoriCam，保持 Safari 控制页可见。点「启动虚拟摄像头」。以后开会可直接从这一步开始。
+4. 打开腾讯会议「设置 → 视频」，选 **OBS Virtual Camera**。看到待机动物就接通了。
+
+<a id="windows"></a>
+## Windows 11 安装与接入
+
+适用于 **Windows 11 x64（Intel 或 AMD）**。无需安装 OBS。
+
+1. 完整解压，退出旧版，双击 **MoriCam-Setup.exe**。核对来源后允许管理员安装。安装程序会注册 Windows 摄像头组件。
+2. 从开始菜单打开 **MoriCam**，控制页优先使用 Edge。日常运行无需管理员权限。
+3. 点「启动虚拟摄像头」，再打开腾讯会议「设置 → 视频」，选名称以 **MoriCam** 开头的设备，确认能看到待机动物。
+4. 找不到设备时，检查 Windows 是否允许桌面应用使用摄像头，再重新打开会议软件。设备只在启动输出后出现。
+
+<a id="usage"></a>
+## 怎么用
+
+- **让头套跟着你动**　在 MoriCam 里选择实体摄像头，点「开启摄像头」，允许浏览器访问相机。确认会议预览正确后再打开会议视频。麦克风照常选。
+- **换动物和背景**　按数字键 **1～4** 切换动物。默认显示真实房间，可在右侧选择「薄荷」或「暮蓝」。如果耳朵被裁掉，先关掉会议软件的背景特效。
+- **暂时离开**　在控制页按 **Esc** 关掉实体摄像头，动物继续晃动。回到座位后再点「开启摄像头」。
+- **结束使用**　先关会议视频，再点「停止虚拟摄像头」并退出 MoriCam，避免会议软件自动切回实体摄像头。
+
+待机无需开相机。首次使用追踪和虚拟背景时，会分别从 Google 下载模型并校验，缓存后可离线使用。画面在本机处理。**快速转头、遮挡或设备切换可能露出真人和房间，头套不能保证匿名。**
+
+两端都已通过虚拟摄像头画面回读测试。真实摄像头接入腾讯会议的完整通话仍待验证。[排查问题](https://github.com/iur33/MoriCam/blob/main/docs/camera.md) · [反馈问题](https://github.com/iur33/MoriCam/issues) · [隐私说明](https://github.com/iur33/MoriCam/blob/main/SECURITY.md)
+
+## 开源
+
+首页只展示这份指南。源代码和开发文档在 [main 分支](https://github.com/iur33/MoriCam/tree/main)，请向 main 提交代码。自有代码和美术资源采用 [MIT 许可证](https://github.com/iur33/MoriCam/blob/main/LICENSE)。[第三方声明](https://github.com/iur33/MoriCam/blob/main/licenses/THIRD_PARTY.md)
 
 ```sh
-go run ./cmd/assets
-go run .
+git clone --branch main https://github.com/iur33/MoriCam.git
 ```
-
-首次运行会从 npm 和 Google 下载固定版本的运行库和模型并校验 SHA-256。文件保存在本机的 `public/vendor/`，不进入 Git。以后可用 `go run ./cmd/assets -check` 离线复核。
-
-![MoriCam 控制窗口，左侧为实时预览，右侧可切换动物、调整大小和位置](docs/preview.png)
-
-选好实体摄像头，点「开启摄像头」。镜像选项只影响本机实时预览，输出分辨率为 1280 × 720。
-
-- **虚拟背景**　在右侧选「薄荷」或「暮蓝」，先在本机抠出人像，再合成头套。默认关闭，关闭时保留真实环境。建议关闭会议软件的二次抠图。
-- **Safari**　首次启动摄像头时需要允许该网站使用相机。开会时保持控制页可见，避免切换标签导致画面暂停。[兼容模式](docs/install.md#macos)
-- **暂时离开**　检测不到脸、检测到多人或摄像头停帧时，画面切换到待机动画。连续三帧重新检测到一张有效人脸后恢复实景。
-- **主动关闭摄像头**　在控制窗口按 Esc。动画继续播放，重新开启摄像头后才恢复实景。拔掉摄像头也需要重新连接并手动开启。
-- **停止向会议发送视频**　在会议应用里关闭视频，或在当前输出端停止虚拟摄像头。已加载的输出页在 MoriCam 退出后仍能播放动画。
-
-## 接入腾讯会议和其他应用
-
-**Mac 应用**　关闭 OBS 主程序，点「启动虚拟摄像头」。在会议设置中选择 **OBS Virtual Camera**，先预览待机动物，再根据需要开启实体摄像头。离开时点「停止虚拟摄像头」。若直连不可用，先停止直连再按下方步骤操作。
-
-**Windows 11 安装版**　从开始菜单打开 MoriCam，点「启动虚拟摄像头」，在腾讯会议视频设置中选择名称以 **MoriCam** 开头的摄像头，确认预览有待机动画。停止输出后该设备消失。[Windows 开发说明](docs/windows.md)
-
-**源码运行和 OBS 兼容模式**　先启动 MoriCam，再打开 [OBS Studio](https://obsproject.com/download)。新建空白场景，把「接入腾讯会议」（Mac 应用中为「接入说明」）里的绿色按钮拖到 OBS 预览区，启动虚拟摄像头，在会议软件中选择 **OBS Virtual Camera**。麦克风沿用原来的设备。
-
-**能同时开腾讯会议虚拟背景吗？** 可以试，但要先预览。腾讯会议会对合成画面再做人像分割，可能裁掉耳朵或胡须，也可能把待机动物当成背景。先转头，再按 Esc 检查待机画面。出现误抠时关闭腾讯会议的虚拟背景或背景虚化。[设置步骤与兼容范围](docs/camera.md)
-
-## 历史性能测试
-
-以下是 1.1 版使用 Chrome 在 Apple 芯片 Mac 上测得的模拟摄像头数据。1.2 新增的 Safari 直连和虚拟背景不在本次测试范围内。两档各测两轮，每轮 10 秒，帧率按纯净输出页实际绘制的帧数计算。
-
-| 模式 | 输出帧率 | 整机 CPU 占比 | 内存 |
-| --- | ---: | ---: | ---: |
-| 节能 | 14.8 fps | 7.5～7.8% | 1.20～1.38 GiB |
-| 流畅 | 27.6～28.3 fps | 11.8% | 1.30～1.48 GiB |
-
-统计包括浏览器、模型推理、3D 渲染、本机传输和测试工具，未计入 OBS 与会议软件。[测试方法与原始数值](docs/performance.md)
-
-## 隐私和兼容性
-
-追踪和渲染在本机完成。MoriCam 只向本机输出页提供合成画面，不录制视频，不要求麦克风权限。请勿公开本机链接或 OBS 场景配置。**快速转头、遮挡、漏检和设备切换仍可能露出真人或背景。** [隐私说明](SECURITY.md)
-
-Mac 已通过模拟摄像头测试，并从 OBS 相机扩展回读了 720p 待机动画。Windows 11 已以模拟输入回读原生虚拟摄像头。真实摄像头、OBS 和腾讯会议的端到端通话及虚拟背景叠加效果仍待实机验证。
-
-## 参与和授权
-
-项目使用 OpenAI Codex 辅助开发。四款动物由[代码建模](public/animals.js)，追踪使用 Google MediaPipe，渲染使用 Three.js，OBS 独立安装。
-
-项目自有代码和美术资源采用 [MIT 许可证](LICENSE)。外部组件保留各自许可，详见[第三方说明](licenses/THIRD_PARTY.md)。本地默认构建包含模型。公开包使用 release 构建标签，不含模型。
