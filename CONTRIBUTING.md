@@ -4,7 +4,7 @@ MoriCam uses Go's standard library and native browser modules. Go 1.23+ builds t
 
 ## Development
 
-Clone the **main** branch and target it for pull requests. The default branch contains the download guide from docs/home.md. See [Windows native builds](docs/windows.md) for the installer. Public builds must pass `-tags release` to Go to omit model files. For the Mac package, build dist/MoriCam with that tag before running scripts/package-mac.sh. Include docs/Guide.txt in both archives.
+Clone the **main** branch and target it for pull requests. The default branch contains the download guide from docs/home.md. See [Windows native builds](docs/windows.md) for the installer. Use `-tags release` for Windows distribution to omit model files. Include docs/Guide.txt with the Windows installer. Mac is source-only. Run `sh scripts/build-mac.sh` locally and do not upload app bundles.
 
 From the repository root, run the following commands.
 
@@ -35,7 +35,7 @@ Run `go test -race ./...` for controller authorization, latest-frame delivery an
 
 ## Local builds
 
-On macOS or Linux, run `./build.sh` to generate both desktop targets. Use `./scripts/package-mac.sh` on macOS to build an ad hoc signed Apple Silicon app. An optional argument specifies a new destination. The script refuses to overwrite an existing bundle. Ad hoc signing is for local use and does not provide Developer ID signing or notarization.
+For an Apple silicon Mac, use `sh scripts/build-mac.sh` to build and reveal the app. On macOS or Linux, run `./build.sh` to generate both desktop targets. Use `./scripts/package-mac.sh` on macOS to build an ad hoc signed Apple Silicon app. An optional argument specifies a new destination. The script refuses to overwrite an existing bundle. Ad hoc signing is for local use and does not provide Developer ID signing or notarization.
 
 On Windows x64, run these commands in PowerShell.
 

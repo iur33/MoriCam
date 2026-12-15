@@ -1,10 +1,13 @@
 MoriCam 1.2.0  |  虚拟摄像头 · 3D 动物头套
 https://github.com/iur33/MoriCam
 
-安装前先退出旧版。仅从项目的 GitHub Releases 下载，核对 SHA-256。Mac 版未公证，Windows 安装程序没有商业签名。若系统拦截，请使用源码构建或联系管理员，无需关闭系统安全保护。
+安装前先退出旧版。Mac 仅提供源码构建。Windows 安装程序未做商业签名，请从 GitHub Releases 下载并核对 SHA-256。若系统拦截，请使用源码构建或联系管理员，无需关闭系统安全保护。
 
 【Mac · Apple 芯片 · macOS 13 或更新版本】
-1. 完整解压，把 MoriCam.app 拖入「应用程序」。只保留这一个版本。
+1. 安装 Go 1.23 或更高版本（https://go.dev/dl/，macOS ARM64）。在「终端」运行 xcode-select --install 安装命令行工具，已安装可跳过。
+   下载 https://github.com/iur33/MoriCam/archive/refs/heads/main.zip 并解压。默认分支只有 README。
+   在解压后的 MoriCam-main 文件夹打开终端，运行 sh scripts/build-mac.sh
+   构建时需联网访问 npm 和 Google。完成后把 Finder 选中的 MoriCam.app 移到「应用程序」，替换旧版。
 2. 首次请安装 OBS Studio（https://obsproject.com/download），启动一次 OBS 的虚拟摄像头。若系统提示授权，在「系统设置 → 通用 → 登录项与扩展 → 摄像头扩展」允许 OBS，按提示重启 OBS。旧版系统按系统弹窗操作。
 3. 在 OBS 中停止虚拟摄像头，退出 OBS。以后可以直接打开 MoriCam，控制页默认用 Safari 打开，开会时保持页面可见。
 4. 在 MoriCam 里点「启动虚拟摄像头」。到腾讯会议「设置 → 视频」选择 OBS Virtual Camera，先确认预览看到待机动物。
@@ -20,6 +23,6 @@ https://github.com/iur33/MoriCam
 【两端通用】
 · 只看待机动画不用打开实体摄像头。要跟随表情，在 MoriCam 中选择实体摄像头，点「开启摄像头」，允许浏览器访问相机。在会议软件里确认头套和背景正确后再开视频。麦克风照常选择。
 · 用 1～4 切换橘猫、柴犬、熊猫、水豚。背景默认是真实环境，可在右侧选择「薄荷」或「暮蓝」。耳朵被裁掉时先关闭会议软件自己的背景特效。
-· 首次使用追踪、虚拟背景时分别从 storage.googleapis.com 下载模型，本机校验并缓存。若加载失败请检查网络后重试。摄像头画面留在本机处理，开会时由会议软件传输合成视频。
+· Mac 在构建时下载模型。Windows 首次使用追踪、虚拟背景时分别从 storage.googleapis.com 下载模型，本机校验并缓存。若加载失败请检查网络后重试。摄像头画面留在本机处理，开会时由会议软件传输合成视频。
 · 在 MoriCam 控制页按 Esc 关闭实体摄像头，动物继续晃动。结束时先关闭会议视频，再点「停止虚拟摄像头」并退出 MoriCam，避免会议软件自动切回真实摄像头。
 · 快速转头、遮挡、识别失败或切换设备可能露出真人或房间。请勿依赖头套保证匿名，不要分享控制页地址。

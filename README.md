@@ -5,9 +5,9 @@
 
 [English](README.en.md) · [视频会议接入](docs/camera.md) · [开发与测试](CONTRIBUTING.md)
 
-**[下载 macOS · Apple 芯片](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-macOS-AppleSilicon.zip)　[下载 Windows 11 · x64](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-Windows11-x64.zip)**
+**[Mac · Apple 芯片 · 仅源码构建](docs/install.md#macos)　[下载 Windows 11 · x64](https://github.com/iur33/MoriCam/releases/download/v1.2.0/MoriCam-1.2.0-Windows11-x64.zip)**
 
-[安装和使用指南](docs/Guide.txt) · Mac 首次启用 OBS 相机扩展，此后默认打开 Safari。Windows 11 使用原生虚拟摄像头，优先打开 Edge，无需 OBS。首次使用追踪或背景时各下载一次模型，缓存后可离线使用。
+[安装和使用指南](docs/Guide.txt) · Mac 请先[下载源码](https://github.com/iur33/MoriCam/archive/refs/heads/main.zip)，在解压目录中运行 `sh scripts/build-mac.sh`。首次启用 OBS 相机扩展，此后默认打开 Safari。Windows 11 使用原生虚拟摄像头，优先打开 Edge，无需 OBS。Windows 版首次使用追踪或背景时各下载一次模型，缓存后可离线使用。
 
 | 1 · 橘猫 | 2 · 柴犬 |
 | :---: | :---: |
@@ -17,7 +17,9 @@
 
 以上是四款头套的待机动画。点动图可单独放大，运行时按数字键 **1～4** 切换。
 
-## 从源码运行
+## 从源码运行（OBS 浏览器源兼容模式）
+
+要使用 Mac 直连，请按[源码构建指引](docs/install.md#macos)生成 MoriCam.app。以下命令仅启动本地网页服务。
 
 安装 [Go 1.23 或更高版本](https://go.dev/dl/)，浏览器需支持 WebGL 2。Mac 默认用 Safari，Windows 优先用 Edge。在解压后的项目根目录打开终端或 PowerShell，依次运行以下命令。
 

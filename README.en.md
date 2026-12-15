@@ -5,13 +5,13 @@ Join Tencent Meeting with a virtual camera. Blink or turn your head and your tab
 
 [简体中文](README.md) · [Camera setup](docs/camera.md) · [Contributing](CONTRIBUTING.md)
 
-**[Download & install ↓](docs/install.md#download)　[Mac · Apple silicon](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
+**[Download & install ↓](docs/install.md#download)　[Mac · Apple silicon · source only](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
 
-**Mac Direct** · [Package the Mac app](docs/install.md#macos) to use Safari and send frames directly to the OBS camera extension. Install OBS and approve its camera extension once. OBS Studio can stay closed afterwards. Unpackaged builds use an OBS browser source.
+**Mac Direct** · [Build the Mac app from source](docs/install.md#macos) with `sh scripts/build-mac.sh` to use Safari and send frames directly to the OBS camera extension. Install OBS and approve its camera extension once. OBS Studio can stay closed afterwards. Unpackaged builds use an OBS browser source.
 
 **Windows 11 x64** · Extract the [release](https://github.com/iur33/MoriCam/releases/latest), run MoriCam-Setup.exe as administrator, and open MoriCam from Start. Click **启动虚拟摄像头**, then select **MoriCam** in the meeting preview. No OBS required.
 
-The [Mac and Windows packages](https://github.com/iur33/MoriCam/releases/latest) fetch each model from Google on first use. Verified models are cached for offline use. Try the animated preview with your camera off. The controls are in Simplified Chinese.
+Mac builds fetch the models at build time. The [Windows installer](https://github.com/iur33/MoriCam/releases/latest) provides an app that fetches each model from Google on first use. Verified models are cached for offline use. Try the animated preview with your camera off. The controls are in Simplified Chinese.
 
 | 1 · Tabby | 2 · Shiba Inu |
 | :---: | :---: |

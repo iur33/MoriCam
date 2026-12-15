@@ -6,33 +6,28 @@
 
 **[macOS](#macos) · [Windows](#windows) · [Go](https://go.dev/dl/) · [OBS Studio](https://obsproject.com/download)**
 
-[直接下载 Mac 或 Windows 安装包](https://github.com/iur33/MoriCam/releases/latest) · [安装与使用步骤](Guide.txt) · [Windows 原生组件构建](windows.md)
-
-以下是从源码构建的方法。请下载 [main 分支源代码](https://github.com/iur33/MoriCam/archive/refs/heads/main.zip)，解压后进入包含 go.mod 的目录。
-
-For a prebuilt package, use [Releases](https://github.com/iur33/MoriCam/releases/latest). For development, clone the main branch. The default branch only contains the download guide.
+[Mac 源码 ZIP](https://github.com/iur33/MoriCam/archive/refs/heads/main.zip) · [Windows 11 安装包](https://github.com/iur33/MoriCam/releases/latest) · [安装与使用步骤](Guide.txt) · [Windows 原生组件构建](windows.md)
 
 ### macOS
 
-**Apple 芯片 · Apple silicon**
+Mac 仅提供源码，适用于 **Apple 芯片 Mac，macOS 13 或更新版本**。构建时需要联网访问 npm 和 Google 模型存储，完成后可离线使用。
 
-- 已有本地构建包时，解压并打开 MoriCam.app。应用仅做本地签名，没有开发者公证。如果系统未能验证来源，建议自行从源码构建。
-- With a local build, extract and open MoriCam.app. The app is ad hoc signed for local use. Build from source if macOS cannot verify the download.
-
-安装 Go 1.23 或更高版本后，在项目根目录打开终端。运行以下命令可生成本地 App。打包脚本需要 macOS 签名工具。
-
-With Go 1.23+ and macOS signing tools installed, run the following in Terminal from the repository root.
+1. 安装 [Go 1.23 或更高版本](https://go.dev/dl/)，选择 macOS ARM64 安装包。打开「终端」，运行 `xcode-select --install` 安装命令行工具。如果已安装，跳过这一步。
+2. [下载 main 分支源码 ZIP](https://github.com/iur33/MoriCam/archive/refs/heads/main.zip)，解压到「下载」目录。默认分支只有 README，请使用这里的源码链接。
+3. 重新打开终端，粘贴下面的命令。若文件夹已改名，在终端输入 `cd `（含空格），拖入解压后的文件夹并回车，再执行第二行。
 
 ```sh
-./build.sh
-target="$(mktemp -d)/MoriCam.app"
-./scripts/package-mac.sh "$target"
-open -R "$target"
+cd ~/Downloads/MoriCam-main &&
+sh scripts/build-mac.sh
 ```
 
-将 Finder 选中的 MoriCam.app 移到本机的「应用程序」目录再打开。若已有旧版，请先退出并做好备份。同步目录可能添加影响签名校验的元数据，以上命令在临时目录打包。打包需要 Xcode Command Line Tools。仅运行 `go run .` 或 `dist/MoriCam` 时使用 OBS 兼容模式。
+构建通过后，Finder 会选中 **MoriCam.app**。退出旧版，将新应用移到「应用程序」并替换旧版，只保留一份。
 
-Move the selected app into a local Applications folder before opening it. Back up an existing copy first. Packaging uses Xcode Command Line Tools and a temporary destination to avoid metadata added by synced folders. Only the app bundle includes the Direct helper.
+**Apple silicon · source only**
+
+Install Go 1.23+ for macOS ARM64 and the Xcode Command Line Tools. Extract the [main branch ZIP](https://github.com/iur33/MoriCam/archive/refs/heads/main.zip) in Downloads and run the commands above. Finder selects the locally signed app after the tests and signature checks pass. Move it to Applications. Only the app bundle includes the Direct helper. The default branch contains only the README.
+
+首次接入时安装 [OBS Studio](https://obsproject.com/download)，启用 OBS 相机扩展并退出 OBS。打开 MoriCam，点「启动虚拟摄像头」，在会议设置中选择 **OBS Virtual Camera**。[接入指引](camera.md)
 
 Mac 默认通过 Safari 打开本机控制页，不修改系统默认浏览器。首次使用需单独同意 Safari 的相机请求。建议把控制页留在独立可见窗口。若切换标签后进入待机，返回控制页。如果需要原来的独立浏览器窗口，先退出 MoriCam，再在项目根目录执行 `MORICAM_BROWSER=chromium go run .`。
 
