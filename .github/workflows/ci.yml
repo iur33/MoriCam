@@ -27,3 +27,24 @@ jobs:
           go test -race ./...
       - name: Cross-compile locally without publishing
         run: ./build.sh
+
+  mac-package:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Verify Mac bundle without accessing a camera
+        run: |
+          go run ./cmd/assets
+          go test ./...
+          mkdir -p dist
+          CGO_ENABLED=0 GOARCH=arm64 go build -trimpath -o dist/MoriCam .
+          ./scripts/package-mac.sh "$RUNNER_TEMP/MoriCam.app"
+          test -x "$RUNNER_TEMP/MoriCam.app/Contents/MacOS/MoriCamOutput"
+          test "$(find "$RUNNER_TEMP/MoriCam.app/Contents/Resources/idle" -name '*.jpg' | wc -l)" -eq 192

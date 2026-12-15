@@ -1,6 +1,6 @@
 # Contributing
 
-MoriCam uses Go's standard library and native browser modules. Go 1.23+ is sufficient for building. Node and Playwright are optional for browser tests and art generation.
+MoriCam uses Go's standard library and native browser modules. Go 1.23+ builds the browser-source version. The Mac app also requires Xcode Command Line Tools. Node and Playwright are optional for browser tests and art generation.
 
 ## Development
 
@@ -23,8 +23,13 @@ Stop a running copy before launching another on the same port. The frontend is e
 | public/tracking.js, public/animals.js | Pose filtering and 3D models |
 | public/app.js, public/standby.js, public/view.js | Capture, compositing, shared idle motion and OBS output |
 | scripts | Packaging, browser tests and animation renderers |
+| direct.go, native/macos | Mac helper lifecycle, Core Media I/O output and generation of standby frames at packaging time |
 | scripts/macos | App icon and bundle metadata |
 | licenses | Third-party notices and license texts |
+
+## Mac Direct checks
+
+Run `go test -race ./...` for controller authorization, latest-frame delivery and helper failure checks. The packaging script builds an arm64 helper and renders 192 JPEGs from the four existing sprite sheets. Keep these generated files out of Git. On an Apple silicon Mac with the OBS camera extension enabled and no active call, start output in the packaged app with the physical camera off. Preview OBS Virtual Camera, change animals and verify animation. Check that stopping Direct releases the device before using OBS. Avoid testing on an active meeting.
 
 ## Local builds
 

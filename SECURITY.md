@@ -5,6 +5,7 @@ MoriCam is designed for one trusted local desktop user. It binds to IPv4 loopbac
 ## Data flow
 
 - A user gesture starts the camera. The browser handles source frames and local tracking. The app does not request a microphone or save recordings. The relay temporarily keeps the latest composited JPEG in memory. New viewers cannot retrieve an expired frame.
+- In the packaged Mac app, the controller can start a signed local helper. It receives composite frames over a pipe and writes to OBS Virtual Camera. Other local apps with camera access may receive that video. Stop output before leaving the app.
 - The controller link changes on startup. The viewer link includes a separate persistent viewing key so OBS can reuse it. Both links are private. Avoid sharing browser history, scene exports, diagnostic dumps or screenshots of URLs.
 - To revoke a leaked viewer link, exit MoriCam, remove only its **view.key** file from the MoriCam user configuration folder and restart. On macOS that folder is under **Library/Application Support** in your home folder. On Windows it is under **%AppData%**. Replace the link in OBS and close old viewer tabs.
 - Camera access, browser profile data and OBS settings are managed by those applications. Safari uses its normal website data and permissions. Optional person segmentation runs locally and can miss parts of the room. The dedicated Chromium launcher profile lives in the user's cache directory under **MoriCam/Browser**. The fallback launcher may use the default browser profile.

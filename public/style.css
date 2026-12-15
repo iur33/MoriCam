@@ -530,3 +530,16 @@ details {
 details p {
   font-size: 13px;
 }
+
+#direct[hidden] {
+  display: none;
+}
+#direct {
+  margin-right: 12px;
+}
+@media (max-width: 800px) {
+  #direct, #guide {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}

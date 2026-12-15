@@ -1,4 +1,4 @@
-# MoriCam
+# MoriCam 1.2
 
 **Camera on, face off? Open MoriCam and put on a 3D animal mask.**\
 Join Tencent Meeting through **OBS Virtual Camera**. Blink or turn your head and your tabby follows along. Keep your room visible or switch to a virtual background. Step away and the tabby gently bobs its head in standby mode.
@@ -6,6 +6,8 @@ Join Tencent Meeting through **OBS Virtual Camera**. Blink or turn your head and
 [简体中文](README.md) · [Camera setup](docs/camera.md) · [Contributing](CONTRIBUTING.md)
 
 **[Download & install ↓](docs/install.md#download)　[Mac · Apple silicon](docs/install.md#macos)　[Windows · x64](docs/install.md#windows)**
+
+**Mac Direct** · [Package the Mac app](docs/install.md#macos) to use Safari and send frames directly to the OBS camera extension. Install OBS and approve its camera extension once. OBS Studio can stay closed afterwards. Windows and unpackaged builds use an OBS browser source.
 
 Source install available now. Runs offline after setup, with no account. Try the animated preview with your camera off. The controls are in Simplified Chinese.
 
@@ -42,11 +44,15 @@ Select the physical camera and click **开启摄像头**. Mirroring affects only
 
 **Webcam → MoriCam → OBS Browser Source → OBS Virtual Camera → meeting app**
 
-Open [OBS Studio](https://obsproject.com/download) after MoriCam. Create an empty scene and drag the green link under **接入腾讯会议** into the preview. Start the [virtual camera](https://obsproject.com/kb/virtual-camera-guide), select **OBS Virtual Camera** in your meeting app and keep your usual microphone.
+**Packaged Mac app** · Quit OBS Studio, click **启动虚拟摄像头** and preview **OBS Virtual Camera** in your meeting app. Click **停止虚拟摄像头** before switching to the browser-source workflow.
+
+**Windows and compatibility mode** · Open [OBS Studio](https://obsproject.com/download) after MoriCam. Create an empty scene and drag the green link under **接入腾讯会议** (**接入说明** on Mac) into the preview. Start the [virtual camera](https://obsproject.com/kb/virtual-camera-guide), select **OBS Virtual Camera** in your meeting app and keep your usual microphone.
 
 **Can I also use a virtual background in Tencent Meeting?** Try it in preview first. Background removal can clip ears or whiskers, or erase the whole animal during standby. Turn your head and press Esc to check both modes. Disable background replacement or blur if either view looks wrong. [Setup and compatibility](docs/camera.md)
 
-## Performance
+## Historical performance
+
+These Chrome measurements predate Safari, Mac Direct and built-in virtual backgrounds.
 
 We tested MoriCam 1.1 on a Mac with Apple silicon using simulated camera input. Each mode ran twice for 10 seconds. Frame rates count images drawn by the output page.
 

@@ -52,9 +52,35 @@ function error(m) {
   $('#fail').hidden = !m;
   $('#fail').textContent = m || '';
 }
+const toggle = $('#direct');
+let direct = 'unavailable';
+toggle.onclick = async () => {
+  toggle.disabled = true;
+  try {
+    const r = await api('direct/' + (direct === 'on' ? 'stop' : 'start'));
+    if (!r.ok) throw Error();
+    await ping();
+  } catch {
+    error('切换直连失败，请先检查本机服务。');
+    toggle.disabled = false;
+  }
+};
 function updateWatch(v) {
   watching = v;
   $('#connected').classList.toggle('live', v);
+  const available = direct !== 'unavailable';
+  toggle.hidden = $('#directHelp').hidden = !available;
+  if (available) {
+    $('#guideText').textContent = '接入说明';
+    toggle.disabled = direct === 'starting' || !stage || phase === 'closed';
+    toggle.classList.toggle('stop', direct === 'on');
+    toggle.textContent = direct === 'on' ? '停止虚拟摄像头' :
+      direct === 'starting' ? '正在连接…' : '启动虚拟摄像头';
+    $('#connection').textContent = direct === 'on' ? '直连中 · 请在会议预览选择 OBS Virtual Camera' :
+      direct === 'failed' ? '直连失败，请检查 OBS 相机扩展后重试' :
+      v ? '纯净输出已连接' : '直连需启用 OBS 相机扩展，无需打开 OBS';
+    return;
+  }
   $('#connection').textContent = v ? '纯净输出已连接' : '等待 OBS 连接';
 }
 async function ping() {
@@ -67,12 +93,14 @@ async function ping() {
       'view.html#',
       'view.html?layer-name=MoriCam&layer-width=1280&layer-height=720#',
     );
+    direct = data.direct || 'unavailable';
     updateWatch(data.watch);
     if (failed) {
       failed = false;
       error('');
     }
   } catch {
+    direct = 'unavailable';
     updateWatch(false);
     failed = true;
     error('未连接到本机服务，请重新启动 MoriCam。');
@@ -243,7 +271,7 @@ function controls() {
     await api('exit').catch(() => {});
     $('main').textContent = 'MoriCam 已退出。可以关闭此窗口。';
     $('footer').hidden = true;
-    $('#exit').disabled = $('#guide').disabled = true;
+    toggle.disabled = $('#exit').disabled = $('#guide').disabled = true;
   };
   for (const b of [$('#copy'), $('#copy2')])
     b.onclick = async () => {
@@ -529,6 +557,7 @@ async function run() {
     stage = createStage();
 
     controls();
+    updateWatch(watching);
     refreshDevices().catch(() => {});
     countAt = performance.now();
     tick();

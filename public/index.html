@@ -39,9 +39,11 @@
         <span class="vertical"></span>
         <span class="tagline">动物头套工作室</span>
         <div class="spacer"></div>
+        <button id="direct" class="primary" hidden disabled
+          title="需启用 OBS 相机扩展，请先停止 OBS 自身的虚拟摄像头输出">启动虚拟摄像头</button>
         <button id="guide" class="sub">
           <svg><use href="#obs" /></svg>
-          接入腾讯会议
+          <span id="guideText">接入腾讯会议</span>
         </button>
         <button id="exit" aria-label="退出应用" title="停止服务并退出">
           <svg><use href="#off" /></svg>
@@ -127,6 +129,7 @@
         <h2>接入腾讯会议</h2>
         <button class="close" aria-label="关闭">×</button>
       </div>
+      <p id="directHelp" hidden>Mac 直连请先启用 OBS 相机扩展，关闭 OBS 主程序，回到首页点「启动虚拟摄像头」。在会议预览里选 OBS Virtual Camera。若要改用下面的兼容模式，请先停止直连。</p>
       <ol>
         <li>
           <b>打开 OBS，切换到空白场景</b>
@@ -167,7 +170,7 @@
     </dialog>
     <dialog id="quit">
       <h2>退出 MoriCam？</h2>
-      <p>摄像头和本地服务会停止。已经打开的 OBS 输出页将继续播放待机动画。</p>
+      <p>摄像头、直连输出和本地服务会停止。已经打开的 OBS 输出页将继续播放待机动画。</p>
       <div class="row">
         <button class="sub close">取消</button>
         <button class="primary" id="end">停止并退出</button>

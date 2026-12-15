@@ -16,6 +16,10 @@ const frameTTL = 800 * time.Millisecond
 // newRelay separates the transient UI token from the read-only OBS token.
 // It retains one JPEG in RAM. checkIdle expires old frames and reports inactivity.
 func newRelay(addr, viewer, control string, reopen, shutdown func()) (http.Handler, func() bool) {
+	return relayWithOutput(addr, viewer, control, reopen, shutdown, &directOutput{helper: bundledHelper()})
+}
+
+func relayWithOutput(addr, viewer, control string, reopen, shutdown func(), output *directOutput) (http.Handler, func() bool) {
 	base := "http://" + addr
 	pub, _ := fs.Sub(web, "public")
 	files := http.FileServer(http.FS(pub))
@@ -33,6 +37,9 @@ func newRelay(addr, viewer, control string, reopen, shutdown func()) (http.Handl
 			frame = nil
 		}
 		mu.Unlock()
+		if idle {
+			output.stop()
+		}
 		return idle
 	}
 	valid := func(r *http.Request, k string) bool {
@@ -58,6 +65,21 @@ func newRelay(addr, viewer, control string, reopen, shutdown func()) (http.Handl
 			}
 			h.Set("X-Mori", "open")
 			go reopen()
+		case "/direct/start", "/direct/stop":
+			if !valid(r, control) || r.Method != "POST" {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
+			if output.helper == "" {
+				w.WriteHeader(http.StatusNotFound)
+				return
+			}
+			if r.URL.Path == "/direct/start" {
+				output.start()
+			} else {
+				output.stop()
+			}
+			w.WriteHeader(http.StatusNoContent)
 		case "/status", "/publish", "/clear", "/exit":
 			if !valid(r, control) || r.Method != "POST" {
 				w.WriteHeader(http.StatusForbidden)
@@ -79,19 +101,22 @@ func newRelay(addr, viewer, control string, reopen, shutdown func()) (http.Handl
 					pet = choice
 				}
 				frame = data
+				output.offer(data, pet)
 				received = last
 				serial++
 				close(changed)
 				changed = make(chan struct{})
 			}
-			watching := time.Since(watch) < 2200*time.Millisecond
+			direct := output.status()
+			watching := time.Since(watch) < 2200*time.Millisecond || direct == "on"
 			mu.Unlock()
 			if r.URL.Path == "/exit" {
+				output.stop()
 				go shutdown()
 			}
 			if r.URL.Path == "/status" {
 				h.Set("Content-Type", "application/json")
-				fmt.Fprintf(w, `{"view":"%s/view.html#%s","watch":%t}`, base, viewer, watching)
+				fmt.Fprintf(w, `{"view":"%s/view.html#%s","watch":%t,"direct":%q}`, base, viewer, watching, direct)
 			}
 		case "/latest":
 			// A viewer may only read the latest composited frame. When caught
