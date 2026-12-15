@@ -1,0 +1,35 @@
+# Generated dependencies, model weights and local builds
+/public/vendor/
+/dist/
+/MoriCam
+/moricam
+/app
+*.app/
+*.exe
+*.zip
+*.dmg
+*.task
+*.tflite
+*.wasm
+*.test
+*.prof
+*.log
+coverage.out
+node_modules/
+
+# User state, credentials and camera test data
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.local
+/Browser/
+/work/
+/test-data/
+/private/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

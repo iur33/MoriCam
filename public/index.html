@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MoriCam · 动物头套</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="14" height="14" rx="3" />
+          <path d="m16 10 6-4v12l-6-4" />
+        </symbol>
+        <symbol id="obs" viewBox="0 0 24 24">
+          <path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+        </symbol>
+        <symbol id="lock" viewBox="0 0 24 24">
+          <path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6" />
+        </symbol>
+        <symbol id="off" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></symbol>
+        <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" /></symbol>
+        <symbol id="face" viewBox="0 0 24 24">
+          <path
+            d="M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4M3 16v4q0 1 1 1h4m8 0h4q1 0 1-1v-4M8 9v2m8-2v2m-7 4q3 3 6 0"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <img src="mark.svg" alt="" />
+          MoriCam
+        </div>
+        <span class="vertical"></span>
+        <span class="tagline">动物头套工作室</span>
+        <div class="spacer"></div>
+        <button id="guide" class="sub">
+          <svg><use href="#obs" /></svg>
+          接入腾讯会议
+        </button>
+        <button id="exit" aria-label="退出应用" title="停止服务并退出">
+          <svg><use href="#off" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="fail" role="alert" hidden></div>
+      <section class="maincol">
+        <div class="stage">
+          <canvas id="out" width="1280" height="720"></canvas>
+          <div class="pill">
+            <i id="dot"></i>
+            <span id="state">准备中</span>
+          </div>
+          <div id="fps">720p</div>
+          <div id="onstage" hidden></div>
+        </div>
+        <div class="actions">
+          <button id="start" class="primary">
+            <svg><use href="#camera" /></svg>
+            <span>开启摄像头</span>
+          </button>
+          <select id="source" aria-label="选择摄像头">
+            <option value="">默认摄像头</option>
+          </select>
+          <div class="spacer"></div>
+          <label id="mirrorLabel">
+            <input type="checkbox" id="mirror" checked />
+            镜像预览
+          </label>
+        </div>
+        <div class="notice">
+          <svg><use href="#lock" /></svg>
+          <div>
+            <b id="safe">演示模式 · 摄像头未开启</b>
+            <p id="tip">开启后仅在本机处理画面。追踪中断时，动物会自动进入待机动画。</p>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>选择头套</h2>
+          <span class="hint">快捷键 1 – 4</span>
+        </div>
+        <div class="animals"></div>
+        <div class="row">
+          <h2>调整效果</h2>
+          <button id="reset">
+            <svg><use href="#reset" /></svg>
+            重置
+          </button>
+        </div>
+        <div id="sliders"></div>
+        <div class="row quality">
+          <span>运行模式</span>
+          <div class="modes">
+            <button id="eco">节能</button>
+            <button id="smooth" class="active">流畅</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer class="wrap">
+      <span>
+        <i id="connected"></i>
+        <span id="connection">等待 OBS 连接</span>
+      </span>
+      <button id="copy">复制 OBS 地址</button>
+      <span class="spacer"></span>
+      <small>MoriCam &nbsp; / &nbsp; 1.1</small>
+    </footer>
+    <dialog id="how">
+      <div class="row">
+        <h2>接入腾讯会议</h2>
+        <button class="close" aria-label="关闭">×</button>
+      </div>
+      <ol>
+        <li>
+          <b>打开 OBS，切换到空白场景</b>
+          <p>把下方绿色按钮拖到 OBS 预览区，确认添加浏览器源。</p>
+          <a draggable="true" id="drag" href="#" title="按住拖到 OBS 中">⠿　拖到 OBS 预览区</a>
+          <details>
+            <summary>拖动无效？手动添加</summary>
+            <p>
+              「来源」下点 ＋ →「浏览器」，新建 MoriCam。把下方地址粘贴到「URL」，宽度填
+              1280，高度填 720。
+            </p>
+            <button class="sub" id="copy2">复制 OBS 地址</button>
+          </details>
+        </li>
+        <li>
+          <b>启动虚拟摄像头</b>
+          <p>
+            在 OBS 预览里确认只有合成画面，右键来源 → 变换 →
+            比例适配屏幕，点「启动虚拟摄像头」。首次使用需允许系统相机扩展。
+          </p>
+        </li>
+        <li>
+          <b>选择摄像头</b>
+          <p>
+            腾讯会议「开启视频」旁的箭头 → OBS Virtual
+            Camera。先在视频设置里预览，确认选对后再开视频。
+          </p>
+        </li>
+      </ol>
+      <p class="fine">
+        每次使用时保持 MoriCam
+        窗口打开。此地址只在本机有效，请勿分享。合成画面保留真实背景，头套无法保证完全匿名。
+      </p>
+      <button id="testView" class="sub">
+        <svg><use href="#play" /></svg>
+        查看纯净输出
+      </button>
+    </dialog>
+    <dialog id="quit">
+      <h2>退出 MoriCam？</h2>
+      <p>摄像头和本地服务会停止。已经打开的 OBS 输出页将继续播放待机动画。</p>
+      <div class="row">
+        <button class="sub close">取消</button>
+        <button class="primary" id="end">停止并退出</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

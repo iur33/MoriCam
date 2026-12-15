@@ -1,0 +1,64 @@
+# 从摄像头到会议窗口 · Camera setup
+
+[中文首页](../README.zh-CN.md) · [English overview](../README.md)
+
+### 视频怎么传过去
+
+```text
+实体摄像头 → MoriCam 人脸追踪、3D 合成
+                 ↓  本机浏览器源
+            OBS 当前场景 → OBS Virtual Camera → 会议软件或网页
+```
+
+MoriCam 调用实体摄像头。OBS 读取已经合成的画面，再向系统提供虚拟摄像头。每个接收应用都要单独选设备。腾讯会议可以保留原来的麦克风，因为这条链路只传视频。
+
+### 初次设置
+
+1. 打开 MoriCam。先用待机动画测试输出，整个过程可以不开实体摄像头。
+2. 打开 [OBS Studio](https://obsproject.com/download)，新建一个空白场景。检查场景里没有桌面或实体摄像头来源。
+3. 在 MoriCam 点「接入腾讯会议」，将绿色按钮拖到 OBS 预览区。如果拖动不生效，在 OBS「来源」点 ＋，选择「浏览器」，新建来源。把「复制 OBS 地址」得到的本机链接粘贴到 URL 一栏，宽 1280，高 720。请勿勾选「本地文件」。
+4. 在 OBS 里让来源适配屏幕。确认预览只显示动物画面，点「启动虚拟摄像头」。Mac 首次使用可能需要在系统设置允许 OBS 相机扩展并重启 OBS。无需推流或录制。
+5. 在腾讯会议视频设置或「开启视频」旁的设备菜单里选 **OBS Virtual Camera**。检查预览，再开启会议视频。回到 MoriCam 开启实体摄像头，即可切换为实时合成。
+6. 下次先开 MoriCam，再打开 OBS。如果来源提前加载失败，待 MoriCam 启动后刷新该来源。
+
+### 哪些应用能用
+
+| 场景 | 判断方法 |
+| --- | --- |
+| 桌面会议、录制软件 | 在摄像头列表里寻找 OBS Virtual Camera，选择后确认预览 |
+| 使用摄像头的网站 | 网站需有摄像头权限。检查网页和浏览器的摄像头设置 |
+| 固定使用实体摄像头、限制虚拟设备的应用 | 可能无法使用。遵守场景和组织要求 |
+| 手机端 | 本项目只给运行 OBS 的电脑提供视频源，手机不会自动获得该设备 |
+
+### 腾讯会议虚拟背景可以和头套一起用吗？
+
+可以先试，尚未实测具体客户端的叠加效果。[腾讯会议的虚拟背景](https://cloud.tencent.com/document/product/1095/53925?lang=zh)依赖人像分割。它会处理 OBS 传入的合成画面，耳朵和胡须可能被裁掉。没有真人身体的待机动画也可能被整体判成背景。
+
+1. 先在腾讯会议的视频设置里选择 OBS Virtual Camera，关闭背景特效，检查正常画面。
+2. 打开虚拟背景或背景虚化，左右转头，看看耳朵和胡须是否完整。
+3. 在 MoriCam 控制窗口按 Esc，回到腾讯会议预览，检查待机动物是否还在。确认效果后重新开启实体摄像头。
+4. 如果画面被误抠，关闭腾讯会议的背景处理。关闭后实景里会重新显示房间，请在开视频前检查。
+
+### 断流和恢复
+
+| 发生情况 | 输出行为 |
+| --- | --- |
+| 人离开、多人入镜被检测到、头部角度过大或摄像头卡住 | 显示已选动物的待机动画，隐藏实景。连续三帧检测到有效单人后切回 |
+| 按 Esc 或设备被拔掉 | 关闭采集，保留动画。重新连接并手动点「开启摄像头」 |
+| 输出页与本机服务失联、控制窗口关闭 | 已加载的输出页使用本地动画并尝试重连。服务恢复后重新接收合成画面 |
+| OBS 退出、虚拟摄像头停止、视频来源被卸载或从未加载成功 | 无法靠待机动画维持视频。检查 OBS 和应用内设备选择 |
+
+控制窗口的「镜像预览」不会翻转输出。点「查看纯净输出」确认实际方向。连接指示只能证明本机有浏览器源或预览页在读取画面，无法判断会议是否正在发送视频。
+
+### English quick setup
+
+1. Start MoriCam, then OBS. Create an empty scene. Keep the camera off for the first test.
+2. Click **接入腾讯会议** and drag the green link into the OBS preview. Alternatively add a Browser Source, paste the URL from **复制 OBS 地址**, set 1280 × 720 and fit the source to the canvas.
+3. Confirm the scene contains only the composite. Start Virtual Camera and select **OBS Virtual Camera** in your destination. Keep your usual microphone. Preview before going live.
+4. A loaded viewer keeps playing the selected animal if the controller drops. OBS must keep running with the source loaded. Reload the source if it opened before the local app. Virtual camera support varies by application and policy.
+
+### Virtual backgrounds in Tencent Meeting
+
+First select OBS Virtual Camera with effects off. Then enable background replacement or blur, turn your head and check the edges in the **meeting app**. Press Esc in MoriCam to check standby too. [Tencent's person segmentation](https://cloud.tencent.com/document/product/1095/53925?lang=zh) may remove ears, whiskers or the entire standby character. If that happens, disable the background effect and check the room behind you before enabling video. This combination has not been verified end to end.
+
+[OBS browser source](https://obsproject.com/kb/browser-source) · [Virtual camera guide](https://obsproject.com/kb/virtual-camera-guide) · [Troubleshooting](https://obsproject.com/kb/virtual-camera-troubleshooting)
